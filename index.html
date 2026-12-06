@@ -3681,6 +3681,7 @@ function reRenderCurrent(){
 function handleAction(action, el){
   const payload = el.dataset.payload || '';
   switch(action){
+    case 'pay': { processPayment(JM_CTX.payMethod || 'efectivo'); break; }
     case 'add-cart': {
       const r = addToCart(payload, 1);
       if (r.ok){ toast('Producto agregado al carrito ✓', { link:{ label:'Ver carrito', href:'#/carrito' } }); bumpCart(); }
@@ -3834,6 +3835,13 @@ function initApp(){
   document.getElementById('drawerApply').addEventListener('click', () => { closeDrawer(); reRenderCurrent(); });
   /* delegación de clicks */
   document.addEventListener('click', e => {
+    const payOpt = e.target.closest('.pay-opt');
+    if (payOpt){
+      document.querySelectorAll('.pay-opt').forEach(function(o){ o.classList.remove('active'); });
+      payOpt.classList.add('active');
+      JM_CTX.payMethod = payOpt.getAttribute('data-pay');
+      return;
+    }
     const el = e.target.closest('[data-action]');
     if (!el) return;
     if (el.tagName === 'A' && el.getAttribute('href') && el.getAttribute('href').startsWith('#/')) return; // deja al router el hash
@@ -3874,6 +3882,8 @@ function renderRouteInmediato(ruta){
   else if (p === '/faq') renderFaq(main, new URLSearchParams());
   else if (p === '/carrito') renderCart(main);
   else if (p === '/checkout') renderCheckout(main);
+  else if (p === '/confirmacion') renderConfirmacion(main);
+  else if (p === '/cuenta') renderCuenta ? renderCuenta(main) : renderHome(main);
   else renderHome(main);
   window.scrollTo(0, 0);
 }
