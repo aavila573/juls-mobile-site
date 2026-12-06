@@ -2682,7 +2682,7 @@ function placeOrder(form, method){
     items: cart.map(l => ({ ...l })),
     totals,
     customer: { ...form },
-    payment: { method, label: ({ card:'Tarjeta de crédito/débito', pse:'PSE', nequi:'Nequi' })[method] || method },
+    payment: { method, label: ({ efectivo:'Efectivo (al recoger en tienda)', transferencia:'Transferencia bancaria', datafono:'Datáfono (tarjeta +5.5%)', card:'Tarjeta de crédito/débito', pse:'PSE', nequi:'Nequi' })[method] || method },
     status: 'Confirmado',
     facturado: true
   };
