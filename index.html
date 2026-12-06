@@ -987,6 +987,8 @@ const track = (name, data) => { if (typeof window !== 'undefined' && window.Juls
    PALETA DE COLORES PARA RENDERS SVG
    ============================================================ */
 const PAL = {
+  'Azul claro':     {hex:['#a8c8e8','#7aa8d0'], wall:['#2a3a4d','#131c26']},
+  'Naranja':        {hex:['#f08a3c','#c96a1e'], wall:['#4d2f16','#26160a']},
   'Titanio negro':  {hex:['#2e2e34','#0b0b0f'], wall:['#23232b','#060609']},
   'Titanio natural':{hex:['#e3d9c6','#a89c86'], wall:['#4a4436','#17130d']},
   'Titanio blanco': {hex:['#f4f4f6','#c2c2c9'], wall:['#2f2f36','#131318']},
@@ -2220,7 +2222,8 @@ function productArt(p, variant, colorName){
   /* PRODUCCION: imagen real del catalogo en lugar de render SVG */
   if (p && p.img) {
     const alt = esc((p.name || '') + ' ' + (p.storage || ''));
-    return '<img class="art-img" src="' + p.img + '" alt="' + alt + '" loading="eager" decoding="async">';
+    var _src = p.img.charAt(0) === '/' ? p.img : '/' + p.img;
+    return '<img class="art-img" src="' + _src + '" alt="' + alt + '" loading="eager" decoding="async">';
   }
   variant = variant || 'front';
   const c = svgColor(colorName || (p.colors && p.colors[0]));
@@ -2607,7 +2610,7 @@ function botReply(raw, ctx){
   }
   /* pagos */
   if (/(pago|pse|nequi|tarjeta|wompi|cuotas|contado|efectivo|m[eé]todos)/.test(t)){
-    out.push(chip(M.text('💳 Aceptamos tarjetas de crédito y débito, PSE y Nequi (pasarela Wompi). También puedes coordinar tu compra por WhatsApp.'),
+    out.push(chip(M.text('💳 Aceptamos efectivo, transferencia y datáfono. El datáfono suma 5.5% de comisión por manejo. También puedes coordinar tu pago por WhatsApp.'),
       ['Quiero comprar', '¿En cuánto llega?', 'Contactar por WhatsApp']));
     return { msgs:out, track:null };
   }
@@ -3286,7 +3289,7 @@ function renderCart(main){
         <div class="sum-row total"><span>Total</span><span>${fmtCOP(t.total)}</span></div>
         
         <button class="btn btn-accent btn-lg" data-action="goto" data-payload="/checkout">Continuar compra →</button>
-        <p class="sum-note">Pago seguro con Wompi.</p>
+        <p class="sum-note">Coordinamos el pago por WhatsApp.</p>
       </aside>
     </div>
   </div>`;
@@ -3302,7 +3305,7 @@ function renderCheckout(main){
   const t = cartTotals();
   track('begin_checkout', { count: t.count, total: t.total });
   main.innerHTML = `<div class="container page">
-    <div style="margin-bottom:22px"><h1 style="font-size:clamp(26px,3.4vw,36px)">Finalizar compra</h1><p class="muted" style="margin-top:6px">Pago seguro con Wompi.</p></div>
+    <div style="margin-bottom:22px"><h1 style="font-size:clamp(26px,3.4vw,36px)">Finalizar compra</h1><p class="muted" style="margin-top:6px">Coordinamos el pago por WhatsApp.</p></div>
     <div class="checkout-layout">
       <div>
         <div class="co-card">
@@ -3330,13 +3333,13 @@ function renderCheckout(main){
         <div class="co-card">
           <h3><span class="step-n">3</span> Método de pago</h3>
           <div class="pay-methods" id="payMethods">
-            <div class="pay-opt active" data-pay="card"><span class="po-ico">💳</span><b>Tarjeta</b><span>Crédito y débito</span></div>
-            <div class="pay-opt" data-pay="pse"><span class="po-ico">🏦</span><b>PSE</b><span>Débito desde tu banco</span></div>
-            <div class="pay-opt" data-pay="nequi"><span class="po-ico">📲</span><b>Nequi</b><span>Pago desde el celular</span></div>
+            <div class="pay-opt active" data-pay="efectivo"><span class="po-ico">💵</span><b>Efectivo</b><span>Al recoger en tienda</span></div>
+            <div class="pay-opt" data-pay="transferencia"><span class="po-ico">🏦</span><b>Transferencia</b><span>Bancolombia / Nequi</span></div>
+            <div class="pay-opt" data-pay="datafono"><span class="po-ico">💳</span><b>Datáfono</b><span>Tarjeta (+5.5% comisión)</span></div>
           </div>
           <div class="wompi-note">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-            <span><b>Integración Wompi preparada.</b> Este botón simula la aprobación en Sandbox para Juls Mobile. Las llaves privadas de Wompi se configuran <b>solo en el backend</b> en producción — nunca en el frontend. Ningún cobro real se realiza aquí.</span>
+            <span><b>El pago se coordina por WhatsApp.</b> Al confirmar tu pedido un asesor te contacta para acordar el medio de pago y la entrega. No se realiza ningún cobro en esta página.</span>
           </div>
           <button class="btn btn-accent btn-lg pay-btn" id="payBtn" data-action="pay">Pagar</button>
         </div>
@@ -3441,7 +3444,7 @@ function orderModalHTML(order){
     <h3>Pedido ${esc(order.id)}</h3>
     <p>Estado: <b style="color:#177a37">${esc(order.status)}</b> · ${new Date(order.date).toLocaleString('es-CO')}</p>
     <div class="m-prod"><div class="mp-art">📦</div><div><b>${order.items.length} producto${order.items.length === 1 ? '' : 's'}</b><span>Total: ${fmtCOP(order.totals.total)} </span></div></div>
-    <p>Este pedido es parte de Juls Mobilestración comercial de Juls Mobile y se guardó localmente en tu navegador (localStorage). En producción, este flujo se integra con el backend y Wompi.</p>
+    <p>Este pedido se registró correctamente. Un asesor de Juls Mobile te contactará por WhatsApp para confirmar disponibilidad y coordinar el pago.</p>
     <div class="modal-cta">
       <button class="btn btn-outline" data-action="modal-close">Cerrar</button>
       <button class="btn btn-accent" data-action="wa" data-msg="Hola, hice el pedido ${esc(order.id)} de Juls Mobile y quiero información.">Preguntar por WhatsApp</button>
@@ -3466,7 +3469,7 @@ function renderNosotros(main){
       <div class="about-card"><span class="a-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2l2.4 6.9L21 9l-5 4.4L17.8 21 12 17l-5.8 4 1.8-7.6L3 9l6.6-.1z"/></svg></span><h3>Por qué elegirnos</h3><p>Asesoría personalizada, catálogo curado y acompañamiento antes, durante y después de la compra.</p></div>
       <div class="about-card"><span class="a-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 13c0 5-3.5 7.5-8 9-4.5-1.5-8-4-8-9V6l8-3 8 3z"/><path d="M9 12l2 2 4-4"/></svg></span><h3>Nuestra selección</h3><p>Trabajamos una selección de iPhone nuevos y usados, grado A, revisados y con garantía por escrito.</p></div>
       <div class="about-card"><span class="a-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg></span><h3>Atención personalizada</h3><p>Te atendemos por WhatsApp y con nuestro asesor IA. Horario: <span>Lunes a sábado 9:00 am a 8:00 pm · Domingos y festivos 10:00 am a 3:00 pm</span>. Ciudad: <span>Barranquilla</span>.</p></div>
-      <div class="about-card"><span class="a-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span><h3>Compra segura</h3><p>Pasarela de pagos (Wompi) lista para integrar: tarjetas, PSE y Nequi. En Juls Mobile el pago es simulado en Sandbox.</p></div>
+      <div class="about-card"><span class="a-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span><h3>Compra segura</h3><p>El pago se coordina por WhatsApp: efectivo, transferencia o datáfono.</p></div>
       <div class="about-card"><span class="a-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 17H3V7h2M19 17h2v-6h-2M1 4h13v13H1zM14 8h4l4 4v5h-3"/><circle cx="7" cy="19" r="2"/><circle cx="18" cy="19" r="2"/></svg></span><h3>Envíos</h3><p>Envíos a nivel nacional con entrega estimada de 1-3 días hábiles . Envío gratis sobre ${fmtCOP(CONFIG.FREE_SHIPPING_OVER)}.</p></div>
     </div>
     <div class="story-card">
@@ -3480,7 +3483,7 @@ const FAQ_ITEMS = [
   { id:'productos', q:'¿Los productos son nuevos u originales?', a:'En Juls Mobile los productos se marcan como "Nuevo" o "Seminuevo". La política real de origen y estado de cada equipo la confirma Juls Mobile — este sitio no afirma garantía de Apple ni originalidad.' },
   { id:'que-iphone', q:'¿Qué iPhone me recomiendan?', a:'Depende de tu presupuesto y uso. Usa el recomendador de la página de inicio (5 preguntas) o pregúntale al asesor IA: te recomienda al instante según tu presupuesto.' },
   { id:'modelos', q:'¿Cuáles modelos de iPhone tienen?', a:'En Juls Mobile: iPhone 14, 15, 15 Pro, 16, 16 Pro, 17, 17 Pro y 17 Pro Max, en varios colores y capacidades. También AirPods, Apple Watch, iPad y accesorios.' },
-  { id:'pagos', q:'¿Qué métodos de pago aceptan?', a:'Tarjetas de crédito/débito, PSE y Nequi mediante la pasarela Wompi. En esta página el pago es simulado (Sandbox); en producción se conecta con llaves privadas solo en el backend.' },
+  { id:'pagos', q:'¿Qué métodos de pago aceptan?', a:'Efectivo, transferencia y datáfono (el datáfono suma 5.5% de comisión). Coordinamos el pago por WhatsApp al confirmar tu pedido.' },
   { id:'envios', q:'¿Cuánto demora el envío?', a:'En ciudades principales estimamos 1-3 días hábiles. Compras sobre $1.000.000 tienen envío gratis; de lo contrario $25.000 .' },
   { id:'garantia', q:'¿Tienen garantía?', a:'Garantía de 12 meses por defectos de fábrica, respaldada por Juls Mobile. ' },
   { id:'whatsapp', q:'¿Puedo comprar por WhatsApp?', a:'Sí: el botón "Hablar por WhatsApp" abre un chat con el equipo de Juls Mobile con un mensaje pre-escrito. El número actual es un placeholder pendiente de configurar.' },
