@@ -907,6 +907,7 @@ details.acc .acc-body ul{padding-left:18px;display:flex;flex-direction:column;ga
 /* ============================================================
    CONFIGURACIÓN (editables por Juls Mobile)
    ============================================================ */
+const API_PEDIDOS = 'https://api-juls.julsmobile.com/pedido';
 const CONFIG = {
   STORE_NAME: 'Juls Mobile',
   TAGLINE: 'Tecnología que quieres. Atención que necesitas.',
@@ -2323,6 +2324,31 @@ function placeOrder(form, method){
   sSet('jm_last_order', order);
   saveCart([]);
   track('payment_success', { order: order.id, total: totals.total, method });
+  /* Avisar a Lucía para que le escriba al cliente por WhatsApp.
+     Si falla, no rompe la compra: queda el pedido local y el botón de WhatsApp. */
+  try {
+    var cuerpo = {
+      numero: order.id,
+      cliente_nombre: (form.nombre || '') + ' ' + (form.apellido || ''),
+      cliente_tel: form.tel || '',
+      cliente_email: form.email || '',
+      ciudad: form.ciudad || '',
+      departamento: form.depto || '',
+      direccion: form.direccion || '',
+      recibe: form.recibe || '',
+      items: order.items.map(function(l){
+        var pr = CATALOG.find(function(x){ return x.id === l.id; }) || {};
+        return { name: pr.name || '', storage: l.storage || '', color: l.color || '', qty: l.qty || 1, price: l.price || 0 };
+      }),
+      subtotal: totals.sub, envio: totals.ship, total: totals.total,
+      metodo_pago: order.payment.label || method
+    };
+    fetch(API_PEDIDOS, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(cuerpo)
+    }).catch(function(){});
+  } catch(e) {}
   return { ok:true, order };
 }
 function lastOrder(){ return sGet('jm_last_order', null); }
