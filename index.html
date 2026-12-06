@@ -2745,8 +2745,14 @@ function currentRoute(){
   return { path, params, raw: h };
 }
 function navigate(path){
-  if (('#/' + path.replace(/^#?\//,'')) === location.hash) { renderRoute(true); return; }
-  location.hash = '#/' + path.replace(/^#?\//,'');
+  var limpio = '/' + path.replace(/^#?\//, '').replace(/\/$/, '');
+  var destino = (limpio === '/') ? '/' : limpio + '/';
+  try {
+    history.pushState({ ruta: limpio }, '', destino);
+    renderRouteInmediato(limpio);
+  } catch (e) {
+    location.hash = '#/' + limpio.replace(/^\//, '');
+  }
 }
 let routeToken = 0;
 function route(){
@@ -3836,11 +3842,37 @@ function initApp(){
     const el = e.target;
     if (el && el.hasAttribute && el.hasAttribute('data-f')) handleFilterChange(el);
   });
-  /* router */
+  /* router: soporta rutas REALES (/producto/x/) y hash como respaldo */
   window.addEventListener('hashchange', route);
+  window.addEventListener('popstate', function(){ route(); });
   updateCartBadge();
-  if (!location.hash) location.replace('#/inicio');
-  else route();
+  var rutaReal = location.pathname.replace(/\/index\.html$/, '').replace(/\/$/, '');
+  var rutaPre = (document.body && document.body.dataset) ? document.body.dataset.ruta : '';
+  if (rutaReal && rutaReal !== '') {
+    renderRouteInmediato(rutaReal);
+  } else if (rutaPre) {
+    renderRouteInmediato(rutaPre);
+  } else if (!location.hash) {
+    renderRouteInmediato('/');
+  } else {
+    route();
+  }
+}
+function renderRouteInmediato(ruta){
+  var main = document.getElementById('app');
+  if (!main) return;
+  var partes = ruta.split('/').filter(Boolean);
+  var p = '/' + (partes[0] || '');
+  updateHeaderActive({ path: p });
+  if (p === '/' || p === '') renderHome(main);
+  else if (p === '/catalogo') renderCatalog(main, new URLSearchParams());
+  else if (p === '/producto' && partes[1]) renderProduct(main, partes[1]);
+  else if (p === '/nosotros') renderNosotros(main);
+  else if (p === '/faq') renderFaq(main, new URLSearchParams());
+  else if (p === '/carrito') renderCart(main);
+  else if (p === '/checkout') renderCheckout(main);
+  else renderHome(main);
+  window.scrollTo(0, 0);
 }
 
 /* ============================================================
