@@ -155,7 +155,6 @@ Calle 93 #49C-274, El Poblado, Barranquilla · Envíos a todo Colombia</p>
 
 def main():
     productos = sb("juls_productos", "?select=modelo,capacidad,precio,estado&order=id")
-    print(f"Productos en Supabase: {len(productos)}")
 
     dirp = os.path.join(BASE, "producto")
     os.makedirs(dirp, exist_ok=True)
@@ -188,6 +187,39 @@ def main():
             print("  eliminada huerfana:", c)
     if borradas:
         print(f"Carpetas huerfanas eliminadas: {borradas}")
+
+    # Regenerar sitemap con las URLs reales
+    import datetime
+    hoy = datetime.date.today().isoformat()
+    urls = [
+        (f"{DOMINIO}/", "1.0", "daily"),
+        (f"{DOMINIO}/catalogo/", "0.9", "daily"),
+        (f"{DOMINIO}/nosotros/", "0.5", "monthly"),
+        (f"{DOMINIO}/faq/", "0.6", "monthly"),
+        (f"{DOMINIO}/blog/", "0.9", "weekly"),
+    ]
+    for pid in sorted(generados):
+        urls.append((f"{DOMINIO}/producto/{pid}/", "0.8", "weekly"))
+    # Articulos del blog
+    blog_dir = os.path.join(BASE, "blog")
+    if os.path.isdir(blog_dir):
+        for d in sorted(os.listdir(blog_dir)):
+            if os.path.isdir(os.path.join(blog_dir, d)):
+                urls.append((f"{DOMINIO}/blog/{d}/", "0.8", "monthly"))
+
+    xml = ['<?xml version="1.0" encoding="UTF-8"?>',
+           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for loc, pri, freq in urls:
+        xml.append("  <url>")
+        xml.append(f"    <loc>{loc}</loc>")
+        xml.append(f"    <lastmod>{hoy}</lastmod>")
+        xml.append(f"    <changefreq>{freq}</changefreq>")
+        xml.append(f"    <priority>{pri}</priority>")
+        xml.append("  </url>")
+    xml.append("</urlset>")
+    with open(os.path.join(BASE, "sitemap.xml"), "w", encoding="utf-8") as f:
+        f.write(chr(10).join(xml))
+    print(f"Sitemap: {len(urls)} URLs")
 
 
 if __name__ == "__main__":
