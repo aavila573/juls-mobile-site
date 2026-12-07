@@ -52,7 +52,27 @@ def pid_de(p):
     base = slug(modelo)
     if not any(base.startswith(x) for x in ("macbook", "ipad", "watch", "airpods", "cubo")):
         base = "iphone-" + base
-    return (base + ("-" + slug(cap) if cap else "")).strip("-")
+    pid = (base + ("-" + slug(cap) if cap else "")).strip("-")
+    # Distinguir nuevo vs semi nuevo cuando comparten modelo+capacidad
+    estado = (p.get("estado") or "").lower()
+    if "nuevo" in estado:
+        pid += "-nuevo"
+    return pid
+
+
+def asignar_ids(productos):
+    """Asigna IDs unicos: si hay colision (mismo modelo+capacidad+condicion),
+    agrega sufijo -b, -c, etc. para no perder ningun producto."""
+    vistos = {}
+    for p in productos:
+        base = pid_de(p)
+        if base not in vistos:
+            vistos[base] = 1
+            p["_pid"] = base
+        else:
+            vistos[base] += 1
+            p["_pid"] = base + "-" + chr(96 + vistos[base])  # -b, -c, ...
+    return productos
 
 
 def fmt(v):
@@ -141,8 +161,9 @@ def main():
     os.makedirs(dirp, exist_ok=True)
 
     generados = set()
+    asignar_ids(productos)
     for p in productos:
-        pid = pid_de(p)
+        pid = p.get("_pid") or pid_de(p)
         if not pid or pid in generados:
             continue
         generados.add(pid)
