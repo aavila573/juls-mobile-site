@@ -176,16 +176,40 @@ def main():
 
     generados = set()
     asignar_ids(productos)
+    fichas_html = {}
     for p in productos:
         pid = p.get("_pid") or pid_de(p)
         if not pid or pid in generados:
             continue
         generados.add(pid)
+        fichas_html[pid] = ficha(p, pid)
+
+    # Enlazado interno: cada ficha enlaza a su familia y a rango de precio
+    try:
+        from enlaces_internos import bloque_enlaces, inyectar
+        con_enlaces = 0
+        for p in productos:
+            pid = p.get("_pid")
+            if pid in fichas_html:
+                try:
+                    b = bloque_enlaces(p, productos)
+                    fichas_html[pid] = inyectar(fichas_html[pid], b)
+                    con_enlaces += 1
+                except Exception as e:
+                    print("  enlaces fallo", pid, type(e).__name__)
+        print(f"Fichas con enlaces internos: {con_enlaces}")
+    except ImportError:
+        print("AVISO: enlaces_internos.py no disponible")
+
+    dirp = os.path.join(BASE, "producto")
+    os.makedirs(dirp, exist_ok=True)
+
+    for pid, html_ficha in fichas_html.items():
         d = os.path.join(dirp, pid)
         os.makedirs(d, exist_ok=True)
         try:
             with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
-                f.write(ficha(p, pid))
+                f.write(html_ficha)
         except Exception as e:
             print("FALLO", pid, e)
 
