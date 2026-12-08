@@ -97,6 +97,13 @@ def ficha(p, pid):
             f"Precio {fmt(precio)}, garantía por escrito y envío a todo Colombia.")
     url = f"{DOMINIO}/producto/{pid}/"
     estado = html.escape(p.get("estado") or "")
+
+    # Contenido unico por modelo (para que Google indexe cada ficha)
+    try:
+        from contenido_productos import obtener_texto
+        bloque_unico = obtener_texto(modelo, cap, fmt(precio), cond)
+    except Exception:
+        bloque_unico = ""
     schema = {
         "@context": "https://schema.org", "@type": "Product",
         "name": f"{modelo} {cap}".strip(),
@@ -136,6 +143,13 @@ background:{'#e8f5e9' if nuevo else '#eef2f1'};color:{'#2e7d32' if nuevo else '#
 .cta{{display:inline-block;background:#00534E;color:#fff;padding:14px 30px;border-radius:999px;
 text-decoration:none;font-weight:700;margin-top:20px}}
 a{{color:#00534E}}
+.bloque-info{{margin-top:48px;padding-top:32px;border-top:1px solid #e3e8e7}}
+.bloque-info h2{{font-size:24px;margin:0 0 14px;letter-spacing:-.01em}}
+.bloque-info h3{{font-size:17px;margin:26px 0 8px;color:#00534E}}
+.bloque-info p{{font-size:16px;line-height:1.65;color:#2b3635;margin:0 0 12px}}
+.bloque-info ul{{margin:12px 0 0 20px;padding:0}}
+.bloque-info li{{font-size:15.5px;line-height:1.7;color:#2b3635;margin:6px 0}}
+.bloque-info strong{{color:#00534E}}
 </style>
 </head>
 <body>
@@ -146,6 +160,7 @@ a{{color:#00534E}}
 <p class="precio">{fmt(precio)}</p>
 <p>{html.escape(desc)}</p>
 <a class="cta" href="https://wa.me/573045848439?text=Hola,%20me%20interesa%20el%20{urllib.parse.quote(modelo + ' ' + cap)}">Preguntar por WhatsApp</a>
+{bloque_unico}
 <p style="margin-top:32px;font-size:14px;color:#5c6b6a">
 Calle 93 #49C-274, El Poblado, Barranquilla · Envíos a todo Colombia</p>
 </div>
