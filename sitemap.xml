@@ -343,6 +343,18 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://julsmobile.com/privacidad/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://julsmobile.com/eliminacion-de-datos/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
     <loc>https://julsmobile.com/blog/</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
