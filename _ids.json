@@ -1,0 +1,373 @@
+[
+ {
+  "id": "iphone-11-128gb",
+  "modelo": "iPhone 11",
+  "capacidad": "128GB",
+  "precio": 790000,
+  "estado": "Grado A, batería +90%"
+ },
+ {
+  "id": "iphone-12-128gb",
+  "modelo": "iPhone 12",
+  "capacidad": "128GB",
+  "precio": 990000,
+  "estado": "Grado A, batería +90%"
+ },
+ {
+  "id": "iphone-12-pro-max-128gb",
+  "modelo": "iPhone 12 Pro Max",
+  "capacidad": "128GB",
+  "precio": 1199000,
+  "estado": "Grado A, batería +90%"
+ },
+ {
+  "id": "iphone-13-128gb",
+  "modelo": "iPhone 13",
+  "capacidad": "128GB",
+  "precio": 1090000,
+  "estado": "Grado A, batería +90%"
+ },
+ {
+  "id": "iphone-13-256gb",
+  "modelo": "iPhone 13",
+  "capacidad": "256GB",
+  "precio": 1190000,
+  "estado": "Grado A, batería +90%"
+ },
+ {
+  "id": "iphone-13-pro-128gb",
+  "modelo": "iPhone 13 Pro",
+  "capacidad": "128GB",
+  "precio": 1450000,
+  "estado": "Grado A, batería +90%"
+ },
+ {
+  "id": "iphone-13-pro-256gb",
+  "modelo": "iPhone 13 Pro",
+  "capacidad": "256GB",
+  "precio": 1550000,
+  "estado": "Grado A, batería +90%"
+ },
+ {
+  "id": "iphone-13-pro-max-128gb",
+  "modelo": "iPhone 13 Pro Max",
+  "capacidad": "128GB",
+  "precio": 1670000,
+  "estado": "Grado A, batería +90%"
+ },
+ {
+  "id": "iphone-13-pro-max-256gb",
+  "modelo": "iPhone 13 Pro Max",
+  "capacidad": "256GB",
+  "precio": 1770000,
+  "estado": "Grado A, batería +90%"
+ },
+ {
+  "id": "iphone-14-128gb",
+  "modelo": "iPhone 14",
+  "capacidad": "128GB",
+  "precio": 1250000,
+  "estado": "Grado A, batería +90%"
+ },
+ {
+  "id": "iphone-14-256gb",
+  "modelo": "iPhone 14",
+  "capacidad": "256GB",
+  "precio": 1350000,
+  "estado": "Grado A, batería +90%"
+ },
+ {
+  "id": "iphone-14-plus-128gb",
+  "modelo": "iPhone 14 Plus",
+  "capacidad": "128GB",
+  "precio": 1380000,
+  "estado": "Grado A, batería +90%"
+ },
+ {
+  "id": "iphone-14-pro-128gb",
+  "modelo": "iPhone 14 Pro",
+  "capacidad": "128GB",
+  "precio": 1620000,
+  "estado": "Grado A, batería +90%"
+ },
+ {
+  "id": "iphone-14-pro-256gb",
+  "modelo": "iPhone 14 Pro",
+  "capacidad": "256GB",
+  "precio": 1750000,
+  "estado": "Grado A, batería +90%"
+ },
+ {
+  "id": "iphone-14-pro-max-128gb",
+  "modelo": "iPhone 14 Pro Max",
+  "capacidad": "128GB",
+  "precio": 1890000,
+  "estado": "Grado A, batería +90%"
+ },
+ {
+  "id": "iphone-14-pro-max-256gb",
+  "modelo": "iPhone 14 Pro Max",
+  "capacidad": "256GB",
+  "precio": 1990000,
+  "estado": "Grado A, batería +90%"
+ },
+ {
+  "id": "iphone-15-128gb",
+  "modelo": "iPhone 15",
+  "capacidad": "128GB",
+  "precio": 1620000,
+  "estado": "Grado A, batería +90%"
+ },
+ {
+  "id": "iphone-15-plus-128gb",
+  "modelo": "iPhone 15 Plus",
+  "capacidad": "128GB",
+  "precio": 1700000,
+  "estado": "Grado A, batería +90%"
+ },
+ {
+  "id": "iphone-15-pro-128gb",
+  "modelo": "iPhone 15 Pro",
+  "capacidad": "128GB",
+  "precio": 1990000,
+  "estado": "Grado A, batería +90%"
+ },
+ {
+  "id": "iphone-15-pro-256gb",
+  "modelo": "iPhone 15 Pro",
+  "capacidad": "256GB",
+  "precio": 2100000,
+  "estado": "Grado A, batería +90%"
+ },
+ {
+  "id": "iphone-15-pro-max-256gb",
+  "modelo": "iPhone 15 Pro Max",
+  "capacidad": "256GB",
+  "precio": 2350000,
+  "estado": "Grado A, batería +90%"
+ },
+ {
+  "id": "iphone-15-pro-max-512gb",
+  "modelo": "iPhone 15 Pro Max",
+  "capacidad": "512GB",
+  "precio": 2490000,
+  "estado": "Grado A, batería +90%"
+ },
+ {
+  "id": "iphone-16-128gb",
+  "modelo": "iPhone 16",
+  "capacidad": "128GB",
+  "precio": 2050000,
+  "estado": "Grado A, batería +90%"
+ },
+ {
+  "id": "iphone-16-plus-128gb",
+  "modelo": "iPhone 16 Plus",
+  "capacidad": "128GB",
+  "precio": 2200000,
+  "estado": "Grado A, batería +90%"
+ },
+ {
+  "id": "iphone-16-pro-128gb",
+  "modelo": "iPhone 16 Pro",
+  "capacidad": "128GB",
+  "precio": 2450000,
+  "estado": "Grado A, batería +90%"
+ },
+ {
+  "id": "iphone-16-pro-256gb",
+  "modelo": "iPhone 16 Pro",
+  "capacidad": "256GB",
+  "precio": 2650000,
+  "estado": "Grado A, batería +90%"
+ },
+ {
+  "id": "iphone-16-pro-max-256gb",
+  "modelo": "iPhone 16 Pro Max",
+  "capacidad": "256GB",
+  "precio": 2850000,
+  "estado": "Grado A, batería +90%"
+ },
+ {
+  "id": "iphone-16-pro-max-512gb",
+  "modelo": "iPhone 16 Pro Max",
+  "capacidad": "512GB",
+  "precio": 3050000,
+  "estado": "Grado A, batería +90%"
+ },
+ {
+  "id": "iphone-17-256gb",
+  "modelo": "iPhone 17",
+  "capacidad": "256GB",
+  "precio": 2650000,
+  "estado": "Grado A, batería +90%"
+ },
+ {
+  "id": "iphone-17-air-256gb",
+  "modelo": "iPhone 17 Air",
+  "capacidad": "256GB",
+  "precio": 2690000,
+  "estado": "Grado A, batería +90%"
+ },
+ {
+  "id": "iphone-17-pro-256gb",
+  "modelo": "iPhone 17 Pro",
+  "capacidad": "256GB",
+  "precio": 3590000,
+  "estado": "Grado A, batería +90%"
+ },
+ {
+  "id": "iphone-17-pro-max-256gb",
+  "modelo": "iPhone 17 Pro Max",
+  "capacidad": "256GB",
+  "precio": 3850000,
+  "estado": "Grado A, batería +90%"
+ },
+ {
+  "id": "iphone-11-pro-max-256gb",
+  "modelo": "iPhone 11 Pro Max",
+  "capacidad": "256GB",
+  "precio": 990000,
+  "estado": "Grado A, batería +90%"
+ },
+ {
+  "id": "iphone-duo-256gb-nuevo",
+  "modelo": "iPhone Duo",
+  "capacidad": "256GB",
+  "precio": 8350000,
+  "estado": "Nuevo, 1 año de garantía"
+ },
+ {
+  "id": "iphone-duo-512gb-nuevo",
+  "modelo": "iPhone Duo",
+  "capacidad": "512GB",
+  "precio": 8990000,
+  "estado": "Nuevo, 1 año de garantía"
+ },
+ {
+  "id": "iphone-18-pro-max-1tb-nuevo",
+  "modelo": "iPhone 18 Pro Max",
+  "capacidad": "1TB",
+  "precio": 7200000,
+  "estado": "Nuevo, 1 año de garantía"
+ },
+ {
+  "id": "iphone-18-pro-max-512gb-nuevo",
+  "modelo": "iPhone 18 Pro Max",
+  "capacidad": "512GB",
+  "precio": 5800000,
+  "estado": "Nuevo, 1 año de garantía"
+ },
+ {
+  "id": "iphone-18-pro-max-256gb-nuevo",
+  "modelo": "iPhone 18 Pro Max",
+  "capacidad": "256GB",
+  "precio": 4950000,
+  "estado": "Nuevo, 1 año de garantía"
+ },
+ {
+  "id": "iphone-18-pro-512gb-nuevo",
+  "modelo": "iPhone 18 Pro",
+  "capacidad": "512GB",
+  "precio": 5050000,
+  "estado": "Nuevo, 1 año de garantía"
+ },
+ {
+  "id": "iphone-18-pro-256gb-nuevo",
+  "modelo": "iPhone 18 Pro",
+  "capacidad": "256GB",
+  "precio": 4600000,
+  "estado": "Nuevo, 1 año de garantía"
+ },
+ {
+  "id": "iphone-17-pro-max-256gb-nuevo",
+  "modelo": "iPhone 17 Pro Max",
+  "capacidad": "256GB",
+  "precio": 4400000,
+  "estado": "Nuevo, 1 año de garantía"
+ },
+ {
+  "id": "iphone-17-pro-max-256gb-nuevo-2",
+  "modelo": "iPhone 17 Pro Max",
+  "capacidad": "256GB",
+  "precio": 4250000,
+  "estado": "Nuevo, 1 año de garantía"
+ },
+ {
+  "id": "iphone-17-256gb-nuevo",
+  "modelo": "iPhone 17",
+  "capacidad": "256GB",
+  "precio": 3400000,
+  "estado": "Nuevo, 1 año de garantía"
+ },
+ {
+  "id": "iphone-16-128gb-nuevo",
+  "modelo": "iPhone 16",
+  "capacidad": "128GB",
+  "precio": 2700000,
+  "estado": "Nuevo, 1 año de garantía"
+ },
+ {
+  "id": "ipad-11-a16-128gb-nuevo",
+  "modelo": "iPad 11\" A16",
+  "capacidad": "128GB",
+  "precio": 1850000,
+  "estado": "Nuevo, 1 año de garantía"
+ },
+ {
+  "id": "macbook-neo-256gb-nuevo",
+  "modelo": "MacBook Neo",
+  "capacidad": "256GB",
+  "precio": 2800000,
+  "estado": "Nuevo, 1 año de garantía"
+ },
+ {
+  "id": "macbook-air-m5-13-512gb-nuevo",
+  "modelo": "MacBook Air M5 13\"",
+  "capacidad": "512GB",
+  "precio": 4550000,
+  "estado": "Nuevo, 1 año de garantía"
+ },
+ {
+  "id": "iphone-apple-watch-ultra-3-49mm-nuevo",
+  "modelo": "Apple Watch Ultra 3",
+  "capacidad": "49mm",
+  "precio": 2590000,
+  "estado": "Nuevo, 1 año de garantía"
+ },
+ {
+  "id": "iphone-apple-watch-s12-nuevo",
+  "modelo": "Apple Watch S12",
+  "capacidad": null,
+  "precio": 1550000,
+  "estado": "Nuevo, 1 año de garantía"
+ },
+ {
+  "id": "airpods-4-anc-nuevo",
+  "modelo": "AirPods 4 ANC",
+  "capacidad": null,
+  "precio": 750000,
+  "estado": "Nuevo, 1 año de garantía"
+ },
+ {
+  "id": "airpods-max-2-nuevo",
+  "modelo": "AirPods Max 2",
+  "capacidad": null,
+  "precio": 1850000,
+  "estado": "Nuevo, 1 año de garantía"
+ },
+ {
+  "id": "cubo-40w-original-nuevo",
+  "modelo": "Cubo 40W Original",
+  "capacidad": null,
+  "precio": 220000,
+  "estado": "Nuevo, 1 año de garantía"
+ },
+ {
+  "id": "cubo-20w-original-nuevo",
+  "modelo": "Cubo 20W Original",
+  "capacidad": null,
+  "precio": 120000,
+  "estado": "Nuevo, 1 año de garantía"
+ }
+]
