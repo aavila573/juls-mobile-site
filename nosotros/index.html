@@ -75,6 +75,32 @@ justify-content:center;padding:14px;overflow:hidden}
 border-radius:999px;text-transform:uppercase;letter-spacing:.03em;align-self:flex-start}
 .bn{background:#e8f5e9;color:#2e7d32}
 .bs{background:#eef2f1;color:#00534E}
+.pc-acciones{display:flex;gap:8px;padding:0 12px 13px;margin-top:-4px}
+.pc-add{flex:1;background:var(--accent);color:#fff;border:none;padding:10px 12px;
+border-radius:10px;font-size:13.5px;font-weight:700;cursor:pointer;font-family:inherit;
+transition:background .15s}
+.pc-add:hover{background:var(--accent2)}
+.pc-add:active{transform:scale(.97)}
+.pc-ver{background:#fff;color:var(--accent);border:1.5px solid var(--line);padding:10px 14px;
+border-radius:10px;font-size:13.5px;font-weight:700;display:flex;align-items:center}
+.pc-ver:hover{border-color:var(--accent)}
+@media(max-width:760px){
+.pc-acciones{padding:0 9px 10px;gap:6px}
+.pc-add,.pc-ver{font-size:12.5px;padding:9px 8px}
+.pc-ver{padding:9px 10px}
+}
+/* BARRA DEL CARRITO */
+.jm-cartbar{position:fixed;left:50%;bottom:0;transform:translateX(-50%);
+width:min(560px,calc(100% - 24px));background:var(--accent);color:#fff;
+border-radius:16px 16px 0 0;padding:14px 18px;display:none;align-items:center;
+gap:14px;box-shadow:0 -4px 24px rgba(0,0,0,.18);z-index:80}
+.jm-cartbar.ver{display:flex}
+.jm-cartbar b{font-size:16px}
+.jm-cartbar .jm-n{background:rgba(255,255,255,.22);border-radius:999px;
+padding:3px 11px;font-size:13.5px;font-weight:800}
+.jm-cartbar a{margin-left:auto;background:#fff;color:var(--accent);padding:11px 22px;
+border-radius:999px;font-weight:800;font-size:14.5px;white-space:nowrap}
+body{padding-bottom:76px}
 @media(max-width:760px){
 .pc-body{padding:10px 10px 12px;gap:4px}
 .pc-name{font-size:13.5px}.pc-meta{font-size:11.5px}
@@ -103,6 +129,11 @@ margin:14px 0 6px;letter-spacing:-.02em}
 border-radius:999px;font-weight:700;font-size:15.5px;margin-top:8px}
 .btn:hover{background:var(--accent2)}
 .btn-wa{background:#25D366}.btn-wa:hover{background:#1eb85a}
+.btn-carrito{background:var(--accent)}
+.pdp-botones{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.pdp-botones .btn{margin-top:0}
+@media(max-width:480px){.pdp-botones{flex-direction:column}
+.pdp-botones .btn{text-align:center;width:100%}}
 /* BLOQUE INFO */
 .bloque-info{margin-top:44px;padding-top:30px;border-top:1px solid var(--line)}
 /* ENLACES INTERNOS */

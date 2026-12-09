@@ -75,6 +75,32 @@ justify-content:center;padding:14px;overflow:hidden}
 border-radius:999px;text-transform:uppercase;letter-spacing:.03em;align-self:flex-start}
 .bn{background:#e8f5e9;color:#2e7d32}
 .bs{background:#eef2f1;color:#00534E}
+.pc-acciones{display:flex;gap:8px;padding:0 12px 13px;margin-top:-4px}
+.pc-add{flex:1;background:var(--accent);color:#fff;border:none;padding:10px 12px;
+border-radius:10px;font-size:13.5px;font-weight:700;cursor:pointer;font-family:inherit;
+transition:background .15s}
+.pc-add:hover{background:var(--accent2)}
+.pc-add:active{transform:scale(.97)}
+.pc-ver{background:#fff;color:var(--accent);border:1.5px solid var(--line);padding:10px 14px;
+border-radius:10px;font-size:13.5px;font-weight:700;display:flex;align-items:center}
+.pc-ver:hover{border-color:var(--accent)}
+@media(max-width:760px){
+.pc-acciones{padding:0 9px 10px;gap:6px}
+.pc-add,.pc-ver{font-size:12.5px;padding:9px 8px}
+.pc-ver{padding:9px 10px}
+}
+/* BARRA DEL CARRITO */
+.jm-cartbar{position:fixed;left:50%;bottom:0;transform:translateX(-50%);
+width:min(560px,calc(100% - 24px));background:var(--accent);color:#fff;
+border-radius:16px 16px 0 0;padding:14px 18px;display:none;align-items:center;
+gap:14px;box-shadow:0 -4px 24px rgba(0,0,0,.18);z-index:80}
+.jm-cartbar.ver{display:flex}
+.jm-cartbar b{font-size:16px}
+.jm-cartbar .jm-n{background:rgba(255,255,255,.22);border-radius:999px;
+padding:3px 11px;font-size:13.5px;font-weight:800}
+.jm-cartbar a{margin-left:auto;background:#fff;color:var(--accent);padding:11px 22px;
+border-radius:999px;font-weight:800;font-size:14.5px;white-space:nowrap}
+body{padding-bottom:76px}
 @media(max-width:760px){
 .pc-body{padding:10px 10px 12px;gap:4px}
 .pc-name{font-size:13.5px}.pc-meta{font-size:11.5px}
@@ -103,6 +129,11 @@ margin:14px 0 6px;letter-spacing:-.02em}
 border-radius:999px;font-weight:700;font-size:15.5px;margin-top:8px}
 .btn:hover{background:var(--accent2)}
 .btn-wa{background:#25D366}.btn-wa:hover{background:#1eb85a}
+.btn-carrito{background:var(--accent)}
+.pdp-botones{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.pdp-botones .btn{margin-top:0}
+@media(max-width:480px){.pdp-botones{flex-direction:column}
+.pdp-botones .btn{text-align:center;width:100%}}
 /* BLOQUE INFO */
 .bloque-info{margin-top:44px;padding-top:30px;border-top:1px solid var(--line)}
 /* ENLACES INTERNOS */
@@ -163,7 +194,7 @@ display:flex;justify-content:space-between;align-items:center;gap:12px}
   </div>
   <div class="pgrid" id="pgrid">
 <article class="pc">
-  <a href="/producto/iphone-11-128gb/">
+  <a class="pc-link" href="/producto/iphone-11-128gb/">
     <div class="pc-img"><img src="/assets/catalogo/iphone-11-render.webp" alt="iPhone 11 128GB"
       width="240" height="240" loading="lazy" decoding="async"></div>
     <div class="pc-body">
@@ -173,9 +204,15 @@ display:flex;justify-content:space-between;align-items:center;gap:12px}
       <div class="pc-price">$790.000</div>
     </div>
   </a>
+  <div class="pc-acciones">
+    <button class="pc-add" data-add="iphone-11-128gb" data-name="iPhone 11 128GB"
+      data-price="790000" data-color=""
+      data-storage="128GB">Agregar</button>
+    <a class="pc-ver" href="/producto/iphone-11-128gb/">Ver</a>
+  </div>
 </article>
 <article class="pc">
-  <a href="/producto/iphone-12-128gb/">
+  <a class="pc-link" href="/producto/iphone-12-128gb/">
     <div class="pc-img"><img src="/assets/catalogo/iphone-12-render.webp" alt="iPhone 12 128GB"
       width="240" height="240" loading="lazy" decoding="async"></div>
     <div class="pc-body">
@@ -185,9 +222,15 @@ display:flex;justify-content:space-between;align-items:center;gap:12px}
       <div class="pc-price">$990.000</div>
     </div>
   </a>
+  <div class="pc-acciones">
+    <button class="pc-add" data-add="iphone-12-128gb" data-name="iPhone 12 128GB"
+      data-price="990000" data-color=""
+      data-storage="128GB">Agregar</button>
+    <a class="pc-ver" href="/producto/iphone-12-128gb/">Ver</a>
+  </div>
 </article>
 <article class="pc">
-  <a href="/producto/iphone-12-pro-max-128gb/">
+  <a class="pc-link" href="/producto/iphone-12-pro-max-128gb/">
     <div class="pc-img"><img src="/assets/catalogo/iphone-12-render.webp" alt="iPhone 12 Pro Max 128GB"
       width="240" height="240" loading="lazy" decoding="async"></div>
     <div class="pc-body">
@@ -197,9 +240,15 @@ display:flex;justify-content:space-between;align-items:center;gap:12px}
       <div class="pc-price">$1.199.000</div>
     </div>
   </a>
+  <div class="pc-acciones">
+    <button class="pc-add" data-add="iphone-12-pro-max-128gb" data-name="iPhone 12 Pro Max 128GB"
+      data-price="1199000" data-color=""
+      data-storage="128GB">Agregar</button>
+    <a class="pc-ver" href="/producto/iphone-12-pro-max-128gb/">Ver</a>
+  </div>
 </article>
 <article class="pc">
-  <a href="/producto/iphone-13-128gb/">
+  <a class="pc-link" href="/producto/iphone-13-128gb/">
     <div class="pc-img"><img src="/assets/catalogo/iphone-13-render.webp" alt="iPhone 13 128GB"
       width="240" height="240" loading="lazy" decoding="async"></div>
     <div class="pc-body">
@@ -209,9 +258,15 @@ display:flex;justify-content:space-between;align-items:center;gap:12px}
       <div class="pc-price">$1.090.000</div>
     </div>
   </a>
+  <div class="pc-acciones">
+    <button class="pc-add" data-add="iphone-13-128gb" data-name="iPhone 13 128GB"
+      data-price="1090000" data-color=""
+      data-storage="128GB">Agregar</button>
+    <a class="pc-ver" href="/producto/iphone-13-128gb/">Ver</a>
+  </div>
 </article>
 <article class="pc">
-  <a href="/producto/iphone-13-256gb/">
+  <a class="pc-link" href="/producto/iphone-13-256gb/">
     <div class="pc-img"><img src="/assets/catalogo/iphone-13-render.webp" alt="iPhone 13 256GB"
       width="240" height="240" loading="lazy" decoding="async"></div>
     <div class="pc-body">
@@ -221,9 +276,15 @@ display:flex;justify-content:space-between;align-items:center;gap:12px}
       <div class="pc-price">$1.190.000</div>
     </div>
   </a>
+  <div class="pc-acciones">
+    <button class="pc-add" data-add="iphone-13-256gb" data-name="iPhone 13 256GB"
+      data-price="1190000" data-color=""
+      data-storage="256GB">Agregar</button>
+    <a class="pc-ver" href="/producto/iphone-13-256gb/">Ver</a>
+  </div>
 </article>
 <article class="pc">
-  <a href="/producto/iphone-13-pro-128gb/">
+  <a class="pc-link" href="/producto/iphone-13-pro-128gb/">
     <div class="pc-img"><img src="/assets/catalogo/iphone-13-render.webp" alt="iPhone 13 Pro 128GB"
       width="240" height="240" loading="lazy" decoding="async"></div>
     <div class="pc-body">
@@ -233,9 +294,15 @@ display:flex;justify-content:space-between;align-items:center;gap:12px}
       <div class="pc-price">$1.450.000</div>
     </div>
   </a>
+  <div class="pc-acciones">
+    <button class="pc-add" data-add="iphone-13-pro-128gb" data-name="iPhone 13 Pro 128GB"
+      data-price="1450000" data-color=""
+      data-storage="128GB">Agregar</button>
+    <a class="pc-ver" href="/producto/iphone-13-pro-128gb/">Ver</a>
+  </div>
 </article>
 <article class="pc">
-  <a href="/producto/iphone-13-pro-256gb/">
+  <a class="pc-link" href="/producto/iphone-13-pro-256gb/">
     <div class="pc-img"><img src="/assets/catalogo/iphone-13-render.webp" alt="iPhone 13 Pro 256GB"
       width="240" height="240" loading="lazy" decoding="async"></div>
     <div class="pc-body">
@@ -245,9 +312,15 @@ display:flex;justify-content:space-between;align-items:center;gap:12px}
       <div class="pc-price">$1.550.000</div>
     </div>
   </a>
+  <div class="pc-acciones">
+    <button class="pc-add" data-add="iphone-13-pro-256gb" data-name="iPhone 13 Pro 256GB"
+      data-price="1550000" data-color=""
+      data-storage="256GB">Agregar</button>
+    <a class="pc-ver" href="/producto/iphone-13-pro-256gb/">Ver</a>
+  </div>
 </article>
 <article class="pc">
-  <a href="/producto/iphone-13-pro-max-128gb/">
+  <a class="pc-link" href="/producto/iphone-13-pro-max-128gb/">
     <div class="pc-img"><img src="/assets/catalogo/iphone-13-render.webp" alt="iPhone 13 Pro Max 128GB"
       width="240" height="240" loading="lazy" decoding="async"></div>
     <div class="pc-body">
@@ -257,9 +330,15 @@ display:flex;justify-content:space-between;align-items:center;gap:12px}
       <div class="pc-price">$1.670.000</div>
     </div>
   </a>
+  <div class="pc-acciones">
+    <button class="pc-add" data-add="iphone-13-pro-max-128gb" data-name="iPhone 13 Pro Max 128GB"
+      data-price="1670000" data-color=""
+      data-storage="128GB">Agregar</button>
+    <a class="pc-ver" href="/producto/iphone-13-pro-max-128gb/">Ver</a>
+  </div>
 </article>
 <article class="pc">
-  <a href="/producto/iphone-13-pro-max-256gb/">
+  <a class="pc-link" href="/producto/iphone-13-pro-max-256gb/">
     <div class="pc-img"><img src="/assets/catalogo/iphone-13-render.webp" alt="iPhone 13 Pro Max 256GB"
       width="240" height="240" loading="lazy" decoding="async"></div>
     <div class="pc-body">
@@ -269,9 +348,15 @@ display:flex;justify-content:space-between;align-items:center;gap:12px}
       <div class="pc-price">$1.770.000</div>
     </div>
   </a>
+  <div class="pc-acciones">
+    <button class="pc-add" data-add="iphone-13-pro-max-256gb" data-name="iPhone 13 Pro Max 256GB"
+      data-price="1770000" data-color=""
+      data-storage="256GB">Agregar</button>
+    <a class="pc-ver" href="/producto/iphone-13-pro-max-256gb/">Ver</a>
+  </div>
 </article>
 <article class="pc">
-  <a href="/producto/iphone-14-128gb/">
+  <a class="pc-link" href="/producto/iphone-14-128gb/">
     <div class="pc-img"><img src="/assets/catalogo/iphone-14-render.webp" alt="iPhone 14 128GB"
       width="240" height="240" loading="lazy" decoding="async"></div>
     <div class="pc-body">
@@ -281,9 +366,15 @@ display:flex;justify-content:space-between;align-items:center;gap:12px}
       <div class="pc-price">$1.250.000</div>
     </div>
   </a>
+  <div class="pc-acciones">
+    <button class="pc-add" data-add="iphone-14-128gb" data-name="iPhone 14 128GB"
+      data-price="1250000" data-color=""
+      data-storage="128GB">Agregar</button>
+    <a class="pc-ver" href="/producto/iphone-14-128gb/">Ver</a>
+  </div>
 </article>
 <article class="pc">
-  <a href="/producto/iphone-14-256gb/">
+  <a class="pc-link" href="/producto/iphone-14-256gb/">
     <div class="pc-img"><img src="/assets/catalogo/iphone-14-render.webp" alt="iPhone 14 256GB"
       width="240" height="240" loading="lazy" decoding="async"></div>
     <div class="pc-body">
@@ -293,9 +384,15 @@ display:flex;justify-content:space-between;align-items:center;gap:12px}
       <div class="pc-price">$1.350.000</div>
     </div>
   </a>
+  <div class="pc-acciones">
+    <button class="pc-add" data-add="iphone-14-256gb" data-name="iPhone 14 256GB"
+      data-price="1350000" data-color=""
+      data-storage="256GB">Agregar</button>
+    <a class="pc-ver" href="/producto/iphone-14-256gb/">Ver</a>
+  </div>
 </article>
 <article class="pc">
-  <a href="/producto/iphone-14-plus-128gb/">
+  <a class="pc-link" href="/producto/iphone-14-plus-128gb/">
     <div class="pc-img"><img src="/assets/catalogo/iphone-14-render.webp" alt="iPhone 14 Plus 128GB"
       width="240" height="240" loading="lazy" decoding="async"></div>
     <div class="pc-body">
@@ -305,9 +402,15 @@ display:flex;justify-content:space-between;align-items:center;gap:12px}
       <div class="pc-price">$1.380.000</div>
     </div>
   </a>
+  <div class="pc-acciones">
+    <button class="pc-add" data-add="iphone-14-plus-128gb" data-name="iPhone 14 Plus 128GB"
+      data-price="1380000" data-color=""
+      data-storage="128GB">Agregar</button>
+    <a class="pc-ver" href="/producto/iphone-14-plus-128gb/">Ver</a>
+  </div>
 </article>
 <article class="pc">
-  <a href="/producto/iphone-14-pro-128gb/">
+  <a class="pc-link" href="/producto/iphone-14-pro-128gb/">
     <div class="pc-img"><img src="/assets/catalogo/iphone-14-render.webp" alt="iPhone 14 Pro 128GB"
       width="240" height="240" loading="lazy" decoding="async"></div>
     <div class="pc-body">
@@ -317,9 +420,15 @@ display:flex;justify-content:space-between;align-items:center;gap:12px}
       <div class="pc-price">$1.620.000</div>
     </div>
   </a>
+  <div class="pc-acciones">
+    <button class="pc-add" data-add="iphone-14-pro-128gb" data-name="iPhone 14 Pro 128GB"
+      data-price="1620000" data-color=""
+      data-storage="128GB">Agregar</button>
+    <a class="pc-ver" href="/producto/iphone-14-pro-128gb/">Ver</a>
+  </div>
 </article>
 <article class="pc">
-  <a href="/producto/iphone-14-pro-256gb/">
+  <a class="pc-link" href="/producto/iphone-14-pro-256gb/">
     <div class="pc-img"><img src="/assets/catalogo/iphone-14-render.webp" alt="iPhone 14 Pro 256GB"
       width="240" height="240" loading="lazy" decoding="async"></div>
     <div class="pc-body">
@@ -329,9 +438,15 @@ display:flex;justify-content:space-between;align-items:center;gap:12px}
       <div class="pc-price">$1.750.000</div>
     </div>
   </a>
+  <div class="pc-acciones">
+    <button class="pc-add" data-add="iphone-14-pro-256gb" data-name="iPhone 14 Pro 256GB"
+      data-price="1750000" data-color=""
+      data-storage="256GB">Agregar</button>
+    <a class="pc-ver" href="/producto/iphone-14-pro-256gb/">Ver</a>
+  </div>
 </article>
 <article class="pc">
-  <a href="/producto/iphone-14-pro-max-128gb/">
+  <a class="pc-link" href="/producto/iphone-14-pro-max-128gb/">
     <div class="pc-img"><img src="/assets/catalogo/iphone-14-render.webp" alt="iPhone 14 Pro Max 128GB"
       width="240" height="240" loading="lazy" decoding="async"></div>
     <div class="pc-body">
@@ -341,9 +456,15 @@ display:flex;justify-content:space-between;align-items:center;gap:12px}
       <div class="pc-price">$1.890.000</div>
     </div>
   </a>
+  <div class="pc-acciones">
+    <button class="pc-add" data-add="iphone-14-pro-max-128gb" data-name="iPhone 14 Pro Max 128GB"
+      data-price="1890000" data-color=""
+      data-storage="128GB">Agregar</button>
+    <a class="pc-ver" href="/producto/iphone-14-pro-max-128gb/">Ver</a>
+  </div>
 </article>
 <article class="pc">
-  <a href="/producto/iphone-14-pro-max-256gb/">
+  <a class="pc-link" href="/producto/iphone-14-pro-max-256gb/">
     <div class="pc-img"><img src="/assets/catalogo/iphone-14-render.webp" alt="iPhone 14 Pro Max 256GB"
       width="240" height="240" loading="lazy" decoding="async"></div>
     <div class="pc-body">
@@ -353,9 +474,15 @@ display:flex;justify-content:space-between;align-items:center;gap:12px}
       <div class="pc-price">$1.990.000</div>
     </div>
   </a>
+  <div class="pc-acciones">
+    <button class="pc-add" data-add="iphone-14-pro-max-256gb" data-name="iPhone 14 Pro Max 256GB"
+      data-price="1990000" data-color=""
+      data-storage="256GB">Agregar</button>
+    <a class="pc-ver" href="/producto/iphone-14-pro-max-256gb/">Ver</a>
+  </div>
 </article>
 <article class="pc">
-  <a href="/producto/iphone-15-128gb/">
+  <a class="pc-link" href="/producto/iphone-15-128gb/">
     <div class="pc-img"><img src="/assets/catalogo/iphone-15-render.webp" alt="iPhone 15 128GB"
       width="240" height="240" loading="lazy" decoding="async"></div>
     <div class="pc-body">
@@ -365,9 +492,15 @@ display:flex;justify-content:space-between;align-items:center;gap:12px}
       <div class="pc-price">$1.620.000</div>
     </div>
   </a>
+  <div class="pc-acciones">
+    <button class="pc-add" data-add="iphone-15-128gb" data-name="iPhone 15 128GB"
+      data-price="1620000" data-color=""
+      data-storage="128GB">Agregar</button>
+    <a class="pc-ver" href="/producto/iphone-15-128gb/">Ver</a>
+  </div>
 </article>
 <article class="pc">
-  <a href="/producto/iphone-15-plus-128gb/">
+  <a class="pc-link" href="/producto/iphone-15-plus-128gb/">
     <div class="pc-img"><img src="/assets/catalogo/iphone-15-render.webp" alt="iPhone 15 Plus 128GB"
       width="240" height="240" loading="lazy" decoding="async"></div>
     <div class="pc-body">
@@ -377,9 +510,15 @@ display:flex;justify-content:space-between;align-items:center;gap:12px}
       <div class="pc-price">$1.700.000</div>
     </div>
   </a>
+  <div class="pc-acciones">
+    <button class="pc-add" data-add="iphone-15-plus-128gb" data-name="iPhone 15 Plus 128GB"
+      data-price="1700000" data-color=""
+      data-storage="128GB">Agregar</button>
+    <a class="pc-ver" href="/producto/iphone-15-plus-128gb/">Ver</a>
+  </div>
 </article>
 <article class="pc">
-  <a href="/producto/iphone-15-pro-128gb/">
+  <a class="pc-link" href="/producto/iphone-15-pro-128gb/">
     <div class="pc-img"><img src="/assets/catalogo/iphone-15-render.webp" alt="iPhone 15 Pro 128GB"
       width="240" height="240" loading="lazy" decoding="async"></div>
     <div class="pc-body">
@@ -389,9 +528,15 @@ display:flex;justify-content:space-between;align-items:center;gap:12px}
       <div class="pc-price">$1.990.000</div>
     </div>
   </a>
+  <div class="pc-acciones">
+    <button class="pc-add" data-add="iphone-15-pro-128gb" data-name="iPhone 15 Pro 128GB"
+      data-price="1990000" data-color=""
+      data-storage="128GB">Agregar</button>
+    <a class="pc-ver" href="/producto/iphone-15-pro-128gb/">Ver</a>
+  </div>
 </article>
 <article class="pc">
-  <a href="/producto/iphone-15-pro-256gb/">
+  <a class="pc-link" href="/producto/iphone-15-pro-256gb/">
     <div class="pc-img"><img src="/assets/catalogo/iphone-15-render.webp" alt="iPhone 15 Pro 256GB"
       width="240" height="240" loading="lazy" decoding="async"></div>
     <div class="pc-body">
@@ -401,9 +546,15 @@ display:flex;justify-content:space-between;align-items:center;gap:12px}
       <div class="pc-price">$2.100.000</div>
     </div>
   </a>
+  <div class="pc-acciones">
+    <button class="pc-add" data-add="iphone-15-pro-256gb" data-name="iPhone 15 Pro 256GB"
+      data-price="2100000" data-color=""
+      data-storage="256GB">Agregar</button>
+    <a class="pc-ver" href="/producto/iphone-15-pro-256gb/">Ver</a>
+  </div>
 </article>
 <article class="pc">
-  <a href="/producto/iphone-15-pro-max-256gb/">
+  <a class="pc-link" href="/producto/iphone-15-pro-max-256gb/">
     <div class="pc-img"><img src="/assets/catalogo/iphone-15-render.webp" alt="iPhone 15 Pro Max 256GB"
       width="240" height="240" loading="lazy" decoding="async"></div>
     <div class="pc-body">
@@ -413,9 +564,15 @@ display:flex;justify-content:space-between;align-items:center;gap:12px}
       <div class="pc-price">$2.350.000</div>
     </div>
   </a>
+  <div class="pc-acciones">
+    <button class="pc-add" data-add="iphone-15-pro-max-256gb" data-name="iPhone 15 Pro Max 256GB"
+      data-price="2350000" data-color=""
+      data-storage="256GB">Agregar</button>
+    <a class="pc-ver" href="/producto/iphone-15-pro-max-256gb/">Ver</a>
+  </div>
 </article>
 <article class="pc">
-  <a href="/producto/iphone-15-pro-max-512gb/">
+  <a class="pc-link" href="/producto/iphone-15-pro-max-512gb/">
     <div class="pc-img"><img src="/assets/catalogo/iphone-15-render.webp" alt="iPhone 15 Pro Max 512GB"
       width="240" height="240" loading="lazy" decoding="async"></div>
     <div class="pc-body">
@@ -425,9 +582,15 @@ display:flex;justify-content:space-between;align-items:center;gap:12px}
       <div class="pc-price">$2.490.000</div>
     </div>
   </a>
+  <div class="pc-acciones">
+    <button class="pc-add" data-add="iphone-15-pro-max-512gb" data-name="iPhone 15 Pro Max 512GB"
+      data-price="2490000" data-color=""
+      data-storage="512GB">Agregar</button>
+    <a class="pc-ver" href="/producto/iphone-15-pro-max-512gb/">Ver</a>
+  </div>
 </article>
 <article class="pc">
-  <a href="/producto/iphone-16-128gb/">
+  <a class="pc-link" href="/producto/iphone-16-128gb/">
     <div class="pc-img"><img src="/assets/catalogo/iphone-16-render.webp" alt="iPhone 16 128GB"
       width="240" height="240" loading="lazy" decoding="async"></div>
     <div class="pc-body">
@@ -437,9 +600,15 @@ display:flex;justify-content:space-between;align-items:center;gap:12px}
       <div class="pc-price">$2.050.000</div>
     </div>
   </a>
+  <div class="pc-acciones">
+    <button class="pc-add" data-add="iphone-16-128gb" data-name="iPhone 16 128GB"
+      data-price="2050000" data-color=""
+      data-storage="128GB">Agregar</button>
+    <a class="pc-ver" href="/producto/iphone-16-128gb/">Ver</a>
+  </div>
 </article>
 <article class="pc">
-  <a href="/producto/iphone-16-plus-128gb/">
+  <a class="pc-link" href="/producto/iphone-16-plus-128gb/">
     <div class="pc-img"><img src="/assets/catalogo/iphone-16-render.webp" alt="iPhone 16 Plus 128GB"
       width="240" height="240" loading="lazy" decoding="async"></div>
     <div class="pc-body">
@@ -449,9 +618,15 @@ display:flex;justify-content:space-between;align-items:center;gap:12px}
       <div class="pc-price">$2.200.000</div>
     </div>
   </a>
+  <div class="pc-acciones">
+    <button class="pc-add" data-add="iphone-16-plus-128gb" data-name="iPhone 16 Plus 128GB"
+      data-price="2200000" data-color=""
+      data-storage="128GB">Agregar</button>
+    <a class="pc-ver" href="/producto/iphone-16-plus-128gb/">Ver</a>
+  </div>
 </article>
 <article class="pc">
-  <a href="/producto/iphone-16-pro-128gb/">
+  <a class="pc-link" href="/producto/iphone-16-pro-128gb/">
     <div class="pc-img"><img src="/assets/catalogo/iphone-16-render.webp" alt="iPhone 16 Pro 128GB"
       width="240" height="240" loading="lazy" decoding="async"></div>
     <div class="pc-body">
@@ -461,9 +636,15 @@ display:flex;justify-content:space-between;align-items:center;gap:12px}
       <div class="pc-price">$2.450.000</div>
     </div>
   </a>
+  <div class="pc-acciones">
+    <button class="pc-add" data-add="iphone-16-pro-128gb" data-name="iPhone 16 Pro 128GB"
+      data-price="2450000" data-color=""
+      data-storage="128GB">Agregar</button>
+    <a class="pc-ver" href="/producto/iphone-16-pro-128gb/">Ver</a>
+  </div>
 </article>
 <article class="pc">
-  <a href="/producto/iphone-16-pro-256gb/">
+  <a class="pc-link" href="/producto/iphone-16-pro-256gb/">
     <div class="pc-img"><img src="/assets/catalogo/iphone-16-render.webp" alt="iPhone 16 Pro 256GB"
       width="240" height="240" loading="lazy" decoding="async"></div>
     <div class="pc-body">
@@ -473,9 +654,15 @@ display:flex;justify-content:space-between;align-items:center;gap:12px}
       <div class="pc-price">$2.650.000</div>
     </div>
   </a>
+  <div class="pc-acciones">
+    <button class="pc-add" data-add="iphone-16-pro-256gb" data-name="iPhone 16 Pro 256GB"
+      data-price="2650000" data-color=""
+      data-storage="256GB">Agregar</button>
+    <a class="pc-ver" href="/producto/iphone-16-pro-256gb/">Ver</a>
+  </div>
 </article>
 <article class="pc">
-  <a href="/producto/iphone-16-pro-max-256gb/">
+  <a class="pc-link" href="/producto/iphone-16-pro-max-256gb/">
     <div class="pc-img"><img src="/assets/catalogo/iphone-16-render.webp" alt="iPhone 16 Pro Max 256GB"
       width="240" height="240" loading="lazy" decoding="async"></div>
     <div class="pc-body">
@@ -485,9 +672,15 @@ display:flex;justify-content:space-between;align-items:center;gap:12px}
       <div class="pc-price">$2.850.000</div>
     </div>
   </a>
+  <div class="pc-acciones">
+    <button class="pc-add" data-add="iphone-16-pro-max-256gb" data-name="iPhone 16 Pro Max 256GB"
+      data-price="2850000" data-color=""
+      data-storage="256GB">Agregar</button>
+    <a class="pc-ver" href="/producto/iphone-16-pro-max-256gb/">Ver</a>
+  </div>
 </article>
 <article class="pc">
-  <a href="/producto/iphone-16-pro-max-512gb/">
+  <a class="pc-link" href="/producto/iphone-16-pro-max-512gb/">
     <div class="pc-img"><img src="/assets/catalogo/iphone-16-render.webp" alt="iPhone 16 Pro Max 512GB"
       width="240" height="240" loading="lazy" decoding="async"></div>
     <div class="pc-body">
@@ -497,9 +690,15 @@ display:flex;justify-content:space-between;align-items:center;gap:12px}
       <div class="pc-price">$3.050.000</div>
     </div>
   </a>
+  <div class="pc-acciones">
+    <button class="pc-add" data-add="iphone-16-pro-max-512gb" data-name="iPhone 16 Pro Max 512GB"
+      data-price="3050000" data-color=""
+      data-storage="512GB">Agregar</button>
+    <a class="pc-ver" href="/producto/iphone-16-pro-max-512gb/">Ver</a>
+  </div>
 </article>
 <article class="pc">
-  <a href="/producto/iphone-17-256gb/">
+  <a class="pc-link" href="/producto/iphone-17-256gb/">
     <div class="pc-img"><img src="/assets/catalogo/iphone-17-render.webp" alt="iPhone 17 256GB"
       width="240" height="240" loading="lazy" decoding="async"></div>
     <div class="pc-body">
@@ -509,9 +708,15 @@ display:flex;justify-content:space-between;align-items:center;gap:12px}
       <div class="pc-price">$2.650.000</div>
     </div>
   </a>
+  <div class="pc-acciones">
+    <button class="pc-add" data-add="iphone-17-256gb" data-name="iPhone 17 256GB"
+      data-price="2650000" data-color=""
+      data-storage="256GB">Agregar</button>
+    <a class="pc-ver" href="/producto/iphone-17-256gb/">Ver</a>
+  </div>
 </article>
 <article class="pc">
-  <a href="/producto/iphone-17-air-256gb/">
+  <a class="pc-link" href="/producto/iphone-17-air-256gb/">
     <div class="pc-img"><img src="/assets/catalogo/iphone-17-render.webp" alt="iPhone 17 Air 256GB"
       width="240" height="240" loading="lazy" decoding="async"></div>
     <div class="pc-body">
@@ -521,9 +726,15 @@ display:flex;justify-content:space-between;align-items:center;gap:12px}
       <div class="pc-price">$2.690.000</div>
     </div>
   </a>
+  <div class="pc-acciones">
+    <button class="pc-add" data-add="iphone-17-air-256gb" data-name="iPhone 17 Air 256GB"
+      data-price="2690000" data-color=""
+      data-storage="256GB">Agregar</button>
+    <a class="pc-ver" href="/producto/iphone-17-air-256gb/">Ver</a>
+  </div>
 </article>
 <article class="pc">
-  <a href="/producto/iphone-17-pro-256gb/">
+  <a class="pc-link" href="/producto/iphone-17-pro-256gb/">
     <div class="pc-img"><img src="/assets/catalogo/iphone-17-render.webp" alt="iPhone 17 Pro 256GB"
       width="240" height="240" loading="lazy" decoding="async"></div>
     <div class="pc-body">
@@ -533,9 +744,15 @@ display:flex;justify-content:space-between;align-items:center;gap:12px}
       <div class="pc-price">$3.590.000</div>
     </div>
   </a>
+  <div class="pc-acciones">
+    <button class="pc-add" data-add="iphone-17-pro-256gb" data-name="iPhone 17 Pro 256GB"
+      data-price="3590000" data-color=""
+      data-storage="256GB">Agregar</button>
+    <a class="pc-ver" href="/producto/iphone-17-pro-256gb/">Ver</a>
+  </div>
 </article>
 <article class="pc">
-  <a href="/producto/iphone-17-pro-max-256gb/">
+  <a class="pc-link" href="/producto/iphone-17-pro-max-256gb/">
     <div class="pc-img"><img src="/assets/catalogo/iphone-17-render.webp" alt="iPhone 17 Pro Max 256GB"
       width="240" height="240" loading="lazy" decoding="async"></div>
     <div class="pc-body">
@@ -545,9 +762,15 @@ display:flex;justify-content:space-between;align-items:center;gap:12px}
       <div class="pc-price">$3.850.000</div>
     </div>
   </a>
+  <div class="pc-acciones">
+    <button class="pc-add" data-add="iphone-17-pro-max-256gb" data-name="iPhone 17 Pro Max 256GB"
+      data-price="3850000" data-color=""
+      data-storage="256GB">Agregar</button>
+    <a class="pc-ver" href="/producto/iphone-17-pro-max-256gb/">Ver</a>
+  </div>
 </article>
 <article class="pc">
-  <a href="/producto/iphone-11-pro-max-256gb/">
+  <a class="pc-link" href="/producto/iphone-11-pro-max-256gb/">
     <div class="pc-img"><img src="/assets/catalogo/iphone-11-render.webp" alt="iPhone 11 Pro Max 256GB"
       width="240" height="240" loading="lazy" decoding="async"></div>
     <div class="pc-body">
@@ -557,117 +780,177 @@ display:flex;justify-content:space-between;align-items:center;gap:12px}
       <div class="pc-price">$990.000</div>
     </div>
   </a>
+  <div class="pc-acciones">
+    <button class="pc-add" data-add="iphone-11-pro-max-256gb" data-name="iPhone 11 Pro Max 256GB"
+      data-price="990000" data-color=""
+      data-storage="256GB">Agregar</button>
+    <a class="pc-ver" href="/producto/iphone-11-pro-max-256gb/">Ver</a>
+  </div>
 </article>
 <article class="pc">
-  <a href="/producto/iphone-duo-256gb-nuevo/">
+  <a class="pc-link" href="/producto/iphone-duo-256gb-nuevo/">
     <div class="pc-img"><img src="/assets/catalogo/iphone-duo.webp" alt="iPhone Duo 256GB"
       width="240" height="240" loading="lazy" decoding="async"></div>
     <div class="pc-body">
       <span class="pc-badge bn">Nuevo</span>
       <h3 class="pc-name">iPhone Duo</h3>
-      <div class="pc-meta">256GB · Blanco, Negro</div>
+      <div class="pc-meta">256GB</div>
       <div class="pc-price">$8.350.000</div>
     </div>
   </a>
+  <div class="pc-acciones">
+    <button class="pc-add" data-add="iphone-duo-256gb-nuevo" data-name="iPhone Duo 256GB"
+      data-price="8350000" data-color="Blanco"
+      data-storage="256GB">Agregar</button>
+    <a class="pc-ver" href="/producto/iphone-duo-256gb-nuevo/">Ver</a>
+  </div>
 </article>
 <article class="pc">
-  <a href="/producto/iphone-duo-512gb-nuevo/">
+  <a class="pc-link" href="/producto/iphone-duo-512gb-nuevo/">
     <div class="pc-img"><img src="/assets/catalogo/iphone-duo.webp" alt="iPhone Duo 512GB"
       width="240" height="240" loading="lazy" decoding="async"></div>
     <div class="pc-body">
       <span class="pc-badge bn">Nuevo</span>
       <h3 class="pc-name">iPhone Duo</h3>
-      <div class="pc-meta">512GB · Blanco, Negro</div>
+      <div class="pc-meta">512GB</div>
       <div class="pc-price">$8.990.000</div>
     </div>
   </a>
+  <div class="pc-acciones">
+    <button class="pc-add" data-add="iphone-duo-512gb-nuevo" data-name="iPhone Duo 512GB"
+      data-price="8990000" data-color="Blanco"
+      data-storage="512GB">Agregar</button>
+    <a class="pc-ver" href="/producto/iphone-duo-512gb-nuevo/">Ver</a>
+  </div>
 </article>
 <article class="pc">
-  <a href="/producto/iphone-18-pro-max-1tb-nuevo/">
+  <a class="pc-link" href="/producto/iphone-18-pro-max-1tb-nuevo/">
     <div class="pc-img"><img src="/assets/catalogo/iphone-18-render.webp" alt="iPhone 18 Pro Max 1TB"
       width="240" height="240" loading="lazy" decoding="async"></div>
     <div class="pc-body">
       <span class="pc-badge bn">Nuevo</span>
       <h3 class="pc-name">iPhone 18 Pro Max</h3>
-      <div class="pc-meta">1TB · Negro, Morado</div>
+      <div class="pc-meta">1TB</div>
       <div class="pc-price">$7.200.000</div>
     </div>
   </a>
+  <div class="pc-acciones">
+    <button class="pc-add" data-add="iphone-18-pro-max-1tb-nuevo" data-name="iPhone 18 Pro Max 1TB"
+      data-price="7200000" data-color="Negro"
+      data-storage="1TB">Agregar</button>
+    <a class="pc-ver" href="/producto/iphone-18-pro-max-1tb-nuevo/">Ver</a>
+  </div>
 </article>
 <article class="pc">
-  <a href="/producto/iphone-18-pro-max-512gb-nuevo/">
+  <a class="pc-link" href="/producto/iphone-18-pro-max-512gb-nuevo/">
     <div class="pc-img"><img src="/assets/catalogo/iphone-18-render.webp" alt="iPhone 18 Pro Max 512GB"
       width="240" height="240" loading="lazy" decoding="async"></div>
     <div class="pc-body">
       <span class="pc-badge bn">Nuevo</span>
       <h3 class="pc-name">iPhone 18 Pro Max</h3>
-      <div class="pc-meta">512GB · Morado, Negro, Azul claro</div>
+      <div class="pc-meta">512GB</div>
       <div class="pc-price">$5.800.000</div>
     </div>
   </a>
+  <div class="pc-acciones">
+    <button class="pc-add" data-add="iphone-18-pro-max-512gb-nuevo" data-name="iPhone 18 Pro Max 512GB"
+      data-price="5800000" data-color="Morado"
+      data-storage="512GB">Agregar</button>
+    <a class="pc-ver" href="/producto/iphone-18-pro-max-512gb-nuevo/">Ver</a>
+  </div>
 </article>
 <article class="pc">
-  <a href="/producto/iphone-18-pro-max-256gb-nuevo/">
+  <a class="pc-link" href="/producto/iphone-18-pro-max-256gb-nuevo/">
     <div class="pc-img"><img src="/assets/catalogo/iphone-18-render.webp" alt="iPhone 18 Pro Max 256GB"
       width="240" height="240" loading="lazy" decoding="async"></div>
     <div class="pc-body">
       <span class="pc-badge bn">Nuevo</span>
       <h3 class="pc-name">iPhone 18 Pro Max</h3>
-      <div class="pc-meta">256GB · Morado, Azul claro, Blanco</div>
+      <div class="pc-meta">256GB</div>
       <div class="pc-price">$4.950.000</div>
     </div>
   </a>
+  <div class="pc-acciones">
+    <button class="pc-add" data-add="iphone-18-pro-max-256gb-nuevo" data-name="iPhone 18 Pro Max 256GB"
+      data-price="4950000" data-color="Morado"
+      data-storage="256GB">Agregar</button>
+    <a class="pc-ver" href="/producto/iphone-18-pro-max-256gb-nuevo/">Ver</a>
+  </div>
 </article>
 <article class="pc">
-  <a href="/producto/iphone-18-pro-512gb-nuevo/">
+  <a class="pc-link" href="/producto/iphone-18-pro-512gb-nuevo/">
     <div class="pc-img"><img src="/assets/catalogo/iphone-18-render.webp" alt="iPhone 18 Pro 512GB"
       width="240" height="240" loading="lazy" decoding="async"></div>
     <div class="pc-body">
       <span class="pc-badge bn">Nuevo</span>
       <h3 class="pc-name">iPhone 18 Pro</h3>
-      <div class="pc-meta">512GB · Morado, Blanco</div>
+      <div class="pc-meta">512GB</div>
       <div class="pc-price">$5.050.000</div>
     </div>
   </a>
+  <div class="pc-acciones">
+    <button class="pc-add" data-add="iphone-18-pro-512gb-nuevo" data-name="iPhone 18 Pro 512GB"
+      data-price="5050000" data-color="Morado"
+      data-storage="512GB">Agregar</button>
+    <a class="pc-ver" href="/producto/iphone-18-pro-512gb-nuevo/">Ver</a>
+  </div>
 </article>
 <article class="pc">
-  <a href="/producto/iphone-18-pro-256gb-nuevo/">
+  <a class="pc-link" href="/producto/iphone-18-pro-256gb-nuevo/">
     <div class="pc-img"><img src="/assets/catalogo/iphone-18-render.webp" alt="iPhone 18 Pro 256GB"
       width="240" height="240" loading="lazy" decoding="async"></div>
     <div class="pc-body">
       <span class="pc-badge bn">Nuevo</span>
       <h3 class="pc-name">iPhone 18 Pro</h3>
-      <div class="pc-meta">256GB · Azul claro, Blanco, Negro, Morado</div>
+      <div class="pc-meta">256GB</div>
       <div class="pc-price">$4.600.000</div>
     </div>
   </a>
+  <div class="pc-acciones">
+    <button class="pc-add" data-add="iphone-18-pro-256gb-nuevo" data-name="iPhone 18 Pro 256GB"
+      data-price="4600000" data-color="Azul claro"
+      data-storage="256GB">Agregar</button>
+    <a class="pc-ver" href="/producto/iphone-18-pro-256gb-nuevo/">Ver</a>
+  </div>
 </article>
 <article class="pc">
-  <a href="/producto/iphone-17-pro-max-256gb-nuevo/">
+  <a class="pc-link" href="/producto/iphone-17-pro-max-256gb-nuevo/">
     <div class="pc-img"><img src="/assets/catalogo/iphone-17-render.webp" alt="iPhone 17 Pro Max 256GB"
       width="240" height="240" loading="lazy" decoding="async"></div>
     <div class="pc-body">
       <span class="pc-badge bn">Nuevo</span>
       <h3 class="pc-name">iPhone 17 Pro Max</h3>
-      <div class="pc-meta">256GB · Blanco</div>
+      <div class="pc-meta">256GB</div>
       <div class="pc-price">$4.400.000</div>
     </div>
   </a>
+  <div class="pc-acciones">
+    <button class="pc-add" data-add="iphone-17-pro-max-256gb-nuevo" data-name="iPhone 17 Pro Max 256GB"
+      data-price="4400000" data-color="Blanco"
+      data-storage="256GB">Agregar</button>
+    <a class="pc-ver" href="/producto/iphone-17-pro-max-256gb-nuevo/">Ver</a>
+  </div>
 </article>
 <article class="pc">
-  <a href="/producto/iphone-17-pro-max-256gb-nuevo-2/">
+  <a class="pc-link" href="/producto/iphone-17-pro-max-256gb-nuevo-2/">
     <div class="pc-img"><img src="/assets/catalogo/iphone-17-render.webp" alt="iPhone 17 Pro Max 256GB"
       width="240" height="240" loading="lazy" decoding="async"></div>
     <div class="pc-body">
       <span class="pc-badge bn">Nuevo</span>
       <h3 class="pc-name">iPhone 17 Pro Max</h3>
-      <div class="pc-meta">256GB · Naranja, Azul</div>
+      <div class="pc-meta">256GB</div>
       <div class="pc-price">$4.250.000</div>
     </div>
   </a>
+  <div class="pc-acciones">
+    <button class="pc-add" data-add="iphone-17-pro-max-256gb-nuevo-2" data-name="iPhone 17 Pro Max 256GB"
+      data-price="4250000" data-color="Naranja"
+      data-storage="256GB">Agregar</button>
+    <a class="pc-ver" href="/producto/iphone-17-pro-max-256gb-nuevo-2/">Ver</a>
+  </div>
 </article>
 <article class="pc">
-  <a href="/producto/iphone-17-256gb-nuevo/">
+  <a class="pc-link" href="/producto/iphone-17-256gb-nuevo/">
     <div class="pc-img"><img src="/assets/catalogo/iphone-17-render.webp" alt="iPhone 17 256GB"
       width="240" height="240" loading="lazy" decoding="async"></div>
     <div class="pc-body">
@@ -677,9 +960,15 @@ display:flex;justify-content:space-between;align-items:center;gap:12px}
       <div class="pc-price">$3.400.000</div>
     </div>
   </a>
+  <div class="pc-acciones">
+    <button class="pc-add" data-add="iphone-17-256gb-nuevo" data-name="iPhone 17 256GB"
+      data-price="3400000" data-color=""
+      data-storage="256GB">Agregar</button>
+    <a class="pc-ver" href="/producto/iphone-17-256gb-nuevo/">Ver</a>
+  </div>
 </article>
 <article class="pc">
-  <a href="/producto/iphone-16-128gb-nuevo/">
+  <a class="pc-link" href="/producto/iphone-16-128gb-nuevo/">
     <div class="pc-img"><img src="/assets/catalogo/iphone-16-render.webp" alt="iPhone 16 128GB"
       width="240" height="240" loading="lazy" decoding="async"></div>
     <div class="pc-body">
@@ -689,9 +978,15 @@ display:flex;justify-content:space-between;align-items:center;gap:12px}
       <div class="pc-price">$2.700.000</div>
     </div>
   </a>
+  <div class="pc-acciones">
+    <button class="pc-add" data-add="iphone-16-128gb-nuevo" data-name="iPhone 16 128GB"
+      data-price="2700000" data-color=""
+      data-storage="128GB">Agregar</button>
+    <a class="pc-ver" href="/producto/iphone-16-128gb-nuevo/">Ver</a>
+  </div>
 </article>
 <article class="pc">
-  <a href="/producto/ipad-11-a16-128gb-nuevo/">
+  <a class="pc-link" href="/producto/ipad-11-a16-128gb-nuevo/">
     <div class="pc-img"><img src="/assets/catalogo/ipad-11-a16.webp" alt="iPad 11&quot; A16 128GB"
       width="240" height="240" loading="lazy" decoding="async"></div>
     <div class="pc-body">
@@ -701,9 +996,15 @@ display:flex;justify-content:space-between;align-items:center;gap:12px}
       <div class="pc-price">$1.850.000</div>
     </div>
   </a>
+  <div class="pc-acciones">
+    <button class="pc-add" data-add="ipad-11-a16-128gb-nuevo" data-name="iPad 11&quot; A16 128GB"
+      data-price="1850000" data-color=""
+      data-storage="128GB">Agregar</button>
+    <a class="pc-ver" href="/producto/ipad-11-a16-128gb-nuevo/">Ver</a>
+  </div>
 </article>
 <article class="pc">
-  <a href="/producto/macbook-neo-256gb-nuevo/">
+  <a class="pc-link" href="/producto/macbook-neo-256gb-nuevo/">
     <div class="pc-img"><img src="/assets/catalogo/macbook-neo.webp" alt="MacBook Neo 256GB"
       width="240" height="240" loading="lazy" decoding="async"></div>
     <div class="pc-body">
@@ -713,9 +1014,15 @@ display:flex;justify-content:space-between;align-items:center;gap:12px}
       <div class="pc-price">$2.800.000</div>
     </div>
   </a>
+  <div class="pc-acciones">
+    <button class="pc-add" data-add="macbook-neo-256gb-nuevo" data-name="MacBook Neo 256GB"
+      data-price="2800000" data-color=""
+      data-storage="256GB">Agregar</button>
+    <a class="pc-ver" href="/producto/macbook-neo-256gb-nuevo/">Ver</a>
+  </div>
 </article>
 <article class="pc">
-  <a href="/producto/macbook-air-m5-13-512gb-nuevo/">
+  <a class="pc-link" href="/producto/macbook-air-m5-13-512gb-nuevo/">
     <div class="pc-img"><img src="/assets/catalogo/macbook-air-m5.webp" alt="MacBook Air M5 13&quot; 512GB"
       width="240" height="240" loading="lazy" decoding="async"></div>
     <div class="pc-body">
@@ -725,9 +1032,15 @@ display:flex;justify-content:space-between;align-items:center;gap:12px}
       <div class="pc-price">$4.550.000</div>
     </div>
   </a>
+  <div class="pc-acciones">
+    <button class="pc-add" data-add="macbook-air-m5-13-512gb-nuevo" data-name="MacBook Air M5 13&quot; 512GB"
+      data-price="4550000" data-color=""
+      data-storage="512GB">Agregar</button>
+    <a class="pc-ver" href="/producto/macbook-air-m5-13-512gb-nuevo/">Ver</a>
+  </div>
 </article>
 <article class="pc">
-  <a href="/producto/iphone-apple-watch-ultra-3-49mm-nuevo/">
+  <a class="pc-link" href="/producto/iphone-apple-watch-ultra-3-49mm-nuevo/">
     <div class="pc-img"><img src="/assets/catalogo/watch-ultra-3.webp" alt="Apple Watch Ultra 3 49mm"
       width="240" height="240" loading="lazy" decoding="async"></div>
     <div class="pc-body">
@@ -737,10 +1050,16 @@ display:flex;justify-content:space-between;align-items:center;gap:12px}
       <div class="pc-price">$2.590.000</div>
     </div>
   </a>
+  <div class="pc-acciones">
+    <button class="pc-add" data-add="iphone-apple-watch-ultra-3-49mm-nuevo" data-name="Apple Watch Ultra 3 49mm"
+      data-price="2590000" data-color=""
+      data-storage="49mm">Agregar</button>
+    <a class="pc-ver" href="/producto/iphone-apple-watch-ultra-3-49mm-nuevo/">Ver</a>
+  </div>
 </article>
 <article class="pc">
-  <a href="/producto/iphone-apple-watch-s12-nuevo/">
-    <div class="pc-img"><img src="/assets/catalogo/watch-s12.webp" alt="Apple Watch S12 "
+  <a class="pc-link" href="/producto/iphone-apple-watch-s12-nuevo/">
+    <div class="pc-img"><img src="/assets/catalogo/watch-s12.webp" alt="Apple Watch S12"
       width="240" height="240" loading="lazy" decoding="async"></div>
     <div class="pc-body">
       <span class="pc-badge bn">Nuevo</span>
@@ -749,10 +1068,16 @@ display:flex;justify-content:space-between;align-items:center;gap:12px}
       <div class="pc-price">$1.550.000</div>
     </div>
   </a>
+  <div class="pc-acciones">
+    <button class="pc-add" data-add="iphone-apple-watch-s12-nuevo" data-name="Apple Watch S12"
+      data-price="1550000" data-color=""
+      data-storage="">Agregar</button>
+    <a class="pc-ver" href="/producto/iphone-apple-watch-s12-nuevo/">Ver</a>
+  </div>
 </article>
 <article class="pc">
-  <a href="/producto/airpods-4-anc-nuevo/">
-    <div class="pc-img"><img src="/assets/catalogo/airpods-4-anc.webp" alt="AirPods 4 ANC "
+  <a class="pc-link" href="/producto/airpods-4-anc-nuevo/">
+    <div class="pc-img"><img src="/assets/catalogo/airpods-4-anc.webp" alt="AirPods 4 ANC"
       width="240" height="240" loading="lazy" decoding="async"></div>
     <div class="pc-body">
       <span class="pc-badge bn">Nuevo</span>
@@ -761,10 +1086,16 @@ display:flex;justify-content:space-between;align-items:center;gap:12px}
       <div class="pc-price">$750.000</div>
     </div>
   </a>
+  <div class="pc-acciones">
+    <button class="pc-add" data-add="airpods-4-anc-nuevo" data-name="AirPods 4 ANC"
+      data-price="750000" data-color=""
+      data-storage="">Agregar</button>
+    <a class="pc-ver" href="/producto/airpods-4-anc-nuevo/">Ver</a>
+  </div>
 </article>
 <article class="pc">
-  <a href="/producto/airpods-max-2-nuevo/">
-    <div class="pc-img"><img src="/assets/catalogo/airpods-max-2.webp" alt="AirPods Max 2 "
+  <a class="pc-link" href="/producto/airpods-max-2-nuevo/">
+    <div class="pc-img"><img src="/assets/catalogo/airpods-max-2.webp" alt="AirPods Max 2"
       width="240" height="240" loading="lazy" decoding="async"></div>
     <div class="pc-body">
       <span class="pc-badge bn">Nuevo</span>
@@ -773,10 +1104,16 @@ display:flex;justify-content:space-between;align-items:center;gap:12px}
       <div class="pc-price">$1.850.000</div>
     </div>
   </a>
+  <div class="pc-acciones">
+    <button class="pc-add" data-add="airpods-max-2-nuevo" data-name="AirPods Max 2"
+      data-price="1850000" data-color=""
+      data-storage="">Agregar</button>
+    <a class="pc-ver" href="/producto/airpods-max-2-nuevo/">Ver</a>
+  </div>
 </article>
 <article class="pc">
-  <a href="/producto/cubo-40w-original-nuevo/">
-    <div class="pc-img"><img src="/assets/catalogo/cubo-40w.webp" alt="Cubo 40W Original "
+  <a class="pc-link" href="/producto/cubo-40w-original-nuevo/">
+    <div class="pc-img"><img src="/assets/catalogo/cubo-40w.webp" alt="Cubo 40W Original"
       width="240" height="240" loading="lazy" decoding="async"></div>
     <div class="pc-body">
       <span class="pc-badge bn">Nuevo</span>
@@ -785,10 +1122,16 @@ display:flex;justify-content:space-between;align-items:center;gap:12px}
       <div class="pc-price">$220.000</div>
     </div>
   </a>
+  <div class="pc-acciones">
+    <button class="pc-add" data-add="cubo-40w-original-nuevo" data-name="Cubo 40W Original"
+      data-price="220000" data-color=""
+      data-storage="">Agregar</button>
+    <a class="pc-ver" href="/producto/cubo-40w-original-nuevo/">Ver</a>
+  </div>
 </article>
 <article class="pc">
-  <a href="/producto/cubo-20w-original-nuevo/">
-    <div class="pc-img"><img src="/assets/catalogo/cubo-20w.webp" alt="Cubo 20W Original "
+  <a class="pc-link" href="/producto/cubo-20w-original-nuevo/">
+    <div class="pc-img"><img src="/assets/catalogo/cubo-20w.webp" alt="Cubo 20W Original"
       width="240" height="240" loading="lazy" decoding="async"></div>
     <div class="pc-body">
       <span class="pc-badge bn">Nuevo</span>
@@ -797,6 +1140,12 @@ display:flex;justify-content:space-between;align-items:center;gap:12px}
       <div class="pc-price">$120.000</div>
     </div>
   </a>
+  <div class="pc-acciones">
+    <button class="pc-add" data-add="cubo-20w-original-nuevo" data-name="Cubo 20W Original"
+      data-price="120000" data-color=""
+      data-storage="">Agregar</button>
+    <a class="pc-ver" href="/producto/cubo-20w-original-nuevo/">Ver</a>
+  </div>
 </article>
   </div>
   <div class="ctabox">
@@ -805,11 +1154,40 @@ display:flex;justify-content:space-between;align-items:center;gap:12px}
     <a class="btn btn-wa" href="https://wa.me/573045848439?text=Hola,%20busco%20un%20iPhone">Preguntar por WhatsApp</a>
   </div>
 </main>
+<div class="jm-cartbar" id="jmCartBar">
+  <b id="jmCartTotal">$0</b>
+  <span class="jm-n" id="jmCartN">0</span>
+  <a href="/?cart=1">Ver carrito</a>
+</div>
+<script>
+(function(){
+  var CLAVE='jm_cart_v1';
+  function leer(){ try{return JSON.parse(localStorage.getItem(CLAVE)||'[]')}catch(e){return []} }
+  function pintar(){
+    var c=leer();
+    var n=c.reduce(function(a,l){return a+(l.qty||1)},0);
+    var t=c.reduce(function(a,l){return a+(l.qty||1)*(l.price||0)},0);
+    var bar=document.getElementById('jmCartBar');
+    if(!bar) return;
+    if(n>0){
+      bar.classList.add('ver');
+      document.getElementById('jmCartTotal').textContent='$'+t.toLocaleString('es-CO');
+      document.getElementById('jmCartN').textContent=n;
+    } else { bar.classList.remove('ver'); }
+  }
+  document.addEventListener('DOMContentLoaded',pintar);
+  if(document.readyState!=='loading') pintar();
+  document.addEventListener('click',function(){ setTimeout(pintar,60); });
+  window.addEventListener('storage',pintar);
+  setInterval(pintar,1500);
+})();
+</script>
 <footer class="ft"><div class="ft-in">
   <p><strong>Juls Mobile</strong> · Calle 93 #49C-274, El Poblado, Barranquilla</p>
   <p>WhatsApp: <a href="https://wa.me/573045848439">304 584 8439</a> · Instagram: <a href="https://instagram.com/julsmobile_">@julsmobile_</a></p>
   <p>Envíos a todo Colombia · Garantía por escrito</p>
 </div></footer>
+<script src="/app_comun.js"></script>
 <script>
 document.querySelectorAll('.filtros button').forEach(function(b){
   b.addEventListener('click',function(){

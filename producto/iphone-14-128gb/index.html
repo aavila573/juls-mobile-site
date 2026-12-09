@@ -75,6 +75,32 @@ justify-content:center;padding:14px;overflow:hidden}
 border-radius:999px;text-transform:uppercase;letter-spacing:.03em;align-self:flex-start}
 .bn{background:#e8f5e9;color:#2e7d32}
 .bs{background:#eef2f1;color:#00534E}
+.pc-acciones{display:flex;gap:8px;padding:0 12px 13px;margin-top:-4px}
+.pc-add{flex:1;background:var(--accent);color:#fff;border:none;padding:10px 12px;
+border-radius:10px;font-size:13.5px;font-weight:700;cursor:pointer;font-family:inherit;
+transition:background .15s}
+.pc-add:hover{background:var(--accent2)}
+.pc-add:active{transform:scale(.97)}
+.pc-ver{background:#fff;color:var(--accent);border:1.5px solid var(--line);padding:10px 14px;
+border-radius:10px;font-size:13.5px;font-weight:700;display:flex;align-items:center}
+.pc-ver:hover{border-color:var(--accent)}
+@media(max-width:760px){
+.pc-acciones{padding:0 9px 10px;gap:6px}
+.pc-add,.pc-ver{font-size:12.5px;padding:9px 8px}
+.pc-ver{padding:9px 10px}
+}
+/* BARRA DEL CARRITO */
+.jm-cartbar{position:fixed;left:50%;bottom:0;transform:translateX(-50%);
+width:min(560px,calc(100% - 24px));background:var(--accent);color:#fff;
+border-radius:16px 16px 0 0;padding:14px 18px;display:none;align-items:center;
+gap:14px;box-shadow:0 -4px 24px rgba(0,0,0,.18);z-index:80}
+.jm-cartbar.ver{display:flex}
+.jm-cartbar b{font-size:16px}
+.jm-cartbar .jm-n{background:rgba(255,255,255,.22);border-radius:999px;
+padding:3px 11px;font-size:13.5px;font-weight:800}
+.jm-cartbar a{margin-left:auto;background:#fff;color:var(--accent);padding:11px 22px;
+border-radius:999px;font-weight:800;font-size:14.5px;white-space:nowrap}
+body{padding-bottom:76px}
 @media(max-width:760px){
 .pc-body{padding:10px 10px 12px;gap:4px}
 .pc-name{font-size:13.5px}.pc-meta{font-size:11.5px}
@@ -103,6 +129,11 @@ margin:14px 0 6px;letter-spacing:-.02em}
 border-radius:999px;font-weight:700;font-size:15.5px;margin-top:8px}
 .btn:hover{background:var(--accent2)}
 .btn-wa{background:#25D366}.btn-wa:hover{background:#1eb85a}
+.btn-carrito{background:var(--accent)}
+.pdp-botones{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.pdp-botones .btn{margin-top:0}
+@media(max-width:480px){.pdp-botones{flex-direction:column}
+.pdp-botones .btn{text-align:center;width:100%}}
 /* BLOQUE INFO */
 .bloque-info{margin-top:44px;padding-top:30px;border-top:1px solid var(--line)}
 /* ENLACES INTERNOS */
@@ -166,7 +197,12 @@ display:flex;justify-content:space-between;align-items:center;gap:12px}
       <span class="pc-badge bs">Semi nuevo</span>
       <p class="pdp-price">$1.250.000</p>
       <p class="pdp-stock">Disponible en Barranquilla · Envío a todo Colombia</p>
-      <a class="btn btn-wa" href="https://wa.me/573045848439?text=Hola%2C%20me%20interesa%20el%20iPhone%2014%20128GB">Preguntar por WhatsApp</a>
+      <div class="pdp-botones">
+        <button class="btn btn-carrito" data-add="iphone-14-128gb" data-name="iPhone 14 128GB"
+          data-price="1250000" data-color=""
+          data-storage="128GB">Agregar al carrito</button>
+        <a class="btn btn-wa" href="https://wa.me/573045848439?text=Hola%2C%20me%20interesa%20el%20iPhone%2014%20128GB">Preguntar</a>
+      </div>
       <h2>Qué incluye</h2>
       <ul>
         <li>Equipo semi nuevo revisado</li>
@@ -238,9 +274,38 @@ display:flex;justify-content:space-between;align-items:center;gap:12px}
 <a class="rel-item" href="/catalogo/"><span class="rel-nombre">Ver todo el catálogo</span><span class="rel-meta">Equipos disponibles</span></a>
 </div></div>
 </main>
+<div class="jm-cartbar" id="jmCartBar">
+  <b id="jmCartTotal">$0</b>
+  <span class="jm-n" id="jmCartN">0</span>
+  <a href="/?cart=1">Ver carrito</a>
+</div>
+<script>
+(function(){
+  var CLAVE='jm_cart_v1';
+  function leer(){ try{return JSON.parse(localStorage.getItem(CLAVE)||'[]')}catch(e){return []} }
+  function pintar(){
+    var c=leer();
+    var n=c.reduce(function(a,l){return a+(l.qty||1)},0);
+    var t=c.reduce(function(a,l){return a+(l.qty||1)*(l.price||0)},0);
+    var bar=document.getElementById('jmCartBar');
+    if(!bar) return;
+    if(n>0){
+      bar.classList.add('ver');
+      document.getElementById('jmCartTotal').textContent='$'+t.toLocaleString('es-CO');
+      document.getElementById('jmCartN').textContent=n;
+    } else { bar.classList.remove('ver'); }
+  }
+  document.addEventListener('DOMContentLoaded',pintar);
+  if(document.readyState!=='loading') pintar();
+  document.addEventListener('click',function(){ setTimeout(pintar,60); });
+  window.addEventListener('storage',pintar);
+  setInterval(pintar,1500);
+})();
+</script>
 <footer class="ft"><div class="ft-in">
   <p><strong>Juls Mobile</strong> · Calle 93 #49C-274, El Poblado, Barranquilla</p>
   <p>WhatsApp: <a href="https://wa.me/573045848439">304 584 8439</a> · Instagram: <a href="https://instagram.com/julsmobile_">@julsmobile_</a></p>
   <p>Envíos a todo Colombia · Garantía por escrito</p>
 </div></footer>
+<script src="/app_comun.js"></script>
 </body></html>
