@@ -16,9 +16,29 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-E6MMPZBLC6"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
-gtag('js',new Date());gtag('config','G-E6MMPZBLC6',{anonymize_ip:true});</script>
+<script>
+(function(){
+  // ---- Deteccion de bots: si es bot, NO se envia nada a GA4 ----
+  var ua = navigator.userAgent || '';
+  var bots = /bot|crawl|spider|slurp|headless|phantom|selenium|puppeteer|playwright|jsdom|lighthouse|pagespeed|pingdom|uptime|monitor|preview|facebookexternalhit|whatsapp|telegram|slack|discord|curl|wget|python|java|go-http|axios|node-fetch/i;
+  var esBot = bots.test(ua) || navigator.webdriver === true;
+  window.__JM_BOT__ = esBot;
+
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag('js', new Date());
+
+  if (!esBot) {
+    // Solo los humanos llegan a GA4, con una marca para poder segmentar
+    gtag('config', 'G-E6MMPZBLC6', {
+      anonymize_ip: true,
+      send_page_view: true,
+      custom_map: { dimension1: 'tipo_visitante' }
+    });
+    gtag('event', 'visita_humana', { tipo_visitante: 'humano' });
+  }
+})();
+</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "iPhone 15 Pro Max 256GB", "description": "iPhone 15 Pro Max 256GB semi nuevo en Juls Mobile, Barranquilla. Precio $2.350.000, garantía por escrito y envío a todo Colombia.", "sku": "iphone-15-pro-max-256gb", "brand": {"@type": "Brand", "name": "Apple"}, "offers": {"@type": "Offer", "price": "2350000", "priceCurrency": "COP", "availability": "https://schema.org/InStock", "url": "https://julsmobile.com/producto/iphone-15-pro-max-256gb/", "itemCondition": "https://schema.org/UsedCondition", "seller": {"@type": "Organization", "name": "Juls Mobile"}, "shippingDetails": {"@type": "OfferShippingDetails", "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "CO"}, "shippingLabel": "Envío a todo el país — costo y tiempo se coordinan por WhatsApp"}, "hasMerchantReturnPolicy": {"@type": "MerchantReturnPolicy", "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow", "merchantReturnDays": 120, "returnMethod": "https://schema.org/ReturnInStore"}}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://julsmobile.com/"}, {"@type": "ListItem", "position": 2, "name": "Catálogo", "item": "https://julsmobile.com/catalogo/"}, {"@type": "ListItem", "position": 3, "name": "iPhone 15 Pro Max 256GB", "item": "https://julsmobile.com/producto/iphone-15-pro-max-256gb/"}]}</script>
 <style>
 :root{--accent:#00534E;--accent2:#006B64;--ink:#0f1416;--muted:#5c6b6a;

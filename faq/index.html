@@ -16,9 +16,29 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-E6MMPZBLC6"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
-gtag('js',new Date());gtag('config','G-E6MMPZBLC6',{anonymize_ip:true});</script>
+<script>
+(function(){
+  // ---- Deteccion de bots: si es bot, NO se envia nada a GA4 ----
+  var ua = navigator.userAgent || '';
+  var bots = /bot|crawl|spider|slurp|headless|phantom|selenium|puppeteer|playwright|jsdom|lighthouse|pagespeed|pingdom|uptime|monitor|preview|facebookexternalhit|whatsapp|telegram|slack|discord|curl|wget|python|java|go-http|axios|node-fetch/i;
+  var esBot = bots.test(ua) || navigator.webdriver === true;
+  window.__JM_BOT__ = esBot;
+
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag('js', new Date());
+
+  if (!esBot) {
+    // Solo los humanos llegan a GA4, con una marca para poder segmentar
+    gtag('config', 'G-E6MMPZBLC6', {
+      anonymize_ip: true,
+      send_page_view: true,
+      custom_map: { dimension1: 'tipo_visitante' }
+    });
+    gtag('event', 'visita_humana', { tipo_visitante: 'humano' });
+  }
+})();
+</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Los equipos semi nuevos tienen garantía?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Todos los equipos semi nuevos tienen 4 meses de garantía por defectos de fábrica, más garantía de por vida por legalidad del IMEI."}}, {"@type": "Question", "name": "¿Qué significa semi nuevo?", "acceptedAnswer": {"@type": "Answer", "text": "Es un iPhone original que ya fue usado pero está en excelente estado: sin rayones visibles ni golpes, pantalla impecable y batería por encima del 90%. No es un equipo reparado ni restaurado."}}, {"@type": "Question", "name": "¿Puedo dar mi celular como parte de pago?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Recibimos tu equipo actual como parte de pago. Escríbenos con modelo, capacidad y estado, y te decimos cuánto te reconocemos."}}, {"@type": "Question", "name": "¿Manejan crédito?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, tenemos opciones de crédito, incluso para personas reportadas. Escríbenos por WhatsApp y evaluamos tu caso."}}, {"@type": "Question", "name": "¿Hacen envíos a otras ciudades?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, enviamos a todo Colombia con Servientrega y Envía, con seguro incluido."}}, {"@type": "Question", "name": "¿Dónde están ubicados?", "acceptedAnswer": {"@type": "Answer", "text": "En Calle 93 #49C-274, barrio El Poblado, Barranquilla. Lunes a sábado de 9:00 am a 8:00 pm, domingos y festivos de 10:00 am a 3:00 pm."}}, {"@type": "Question", "name": "¿Puedo ver el equipo antes de comprar?", "acceptedAnswer": {"@type": "Answer", "text": "Claro. Puedes venir al local y revisarlo con calma antes de decidir."}}, {"@type": "Question", "name": "¿Aceptan tarjeta?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, manejamos efectivo, transferencia y datáfono. Con datáfono hay un recargo del 5,5% por la comisión de la pasarela."}}, {"@type": "Question", "name": "¿Los equipos nuevos vienen sellados?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, los equipos nuevos vienen en su caja sellada de fábrica con todos los accesorios originales."}}, {"@type": "Question", "name": "¿Qué pasa si el equipo falla?", "acceptedAnswer": {"@type": "Answer", "text": "Cubrimos la garantía por escrito. Escríbenos y lo revisamos. Además respondemos de por vida por legalidad del IMEI."}}]}</script>
 <style>
 :root{--accent:#00534E;--accent2:#006B64;--ink:#0f1416;--muted:#5c6b6a;
