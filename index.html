@@ -67,6 +67,21 @@ font-weight:700;font-size:14px;white-space:nowrap}
 .hero-in{max-width:1180px;margin:0 auto}
 .hero h1{font-size:clamp(24px,5vw,38px);font-weight:800;letter-spacing:-.02em;margin-bottom:8px}
 .hero p{font-size:clamp(14px,2.2vw,17px);opacity:.92}
+/* hero-art: telefono flotante + chips (restaurado del SPA) */
+.hero-row{display:flex;flex-direction:column;gap:18px}
+@media(min-width:900px){.hero-row{flex-direction:row;align-items:center;justify-content:space-between;gap:40px}.hero-row>div:first-child{flex:1;min-width:0}}
+.hero-art{position:relative;min-height:320px;display:flex;align-items:center;justify-content:center;flex:0 0 auto;width:100%;max-width:420px;margin:0 auto}
+.hero-glow{position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(127,227,216,.35),transparent 65%);filter:blur(30px);animation:floatGlow 7s ease-in-out infinite}
+@keyframes floatGlow{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-22px) scale(1.06)}}
+.hero-phone{position:relative;z-index:2;animation:floaty 6.5s ease-in-out infinite}
+.hero-phone img{width:min(260px,64vw);height:auto;border-radius:18px;filter:drop-shadow(0 40px 60px rgba(0,0,0,.55))}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-18px) rotate(-2deg)}}
+.hero-chip{position:absolute;z-index:3;background:rgba(22,22,30,.85);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:10px 14px;font-size:13px;color:rgba(255,255,255,.85);animation:floaty 5.5s ease-in-out infinite;white-space:nowrap}
+.hero-chip b{display:block;font-size:15px;color:#fff}
+.hero-chip.chip-price{left:-4px;bottom:14%}
+.hero-chip.chip-ai{right:-4px;top:18%;display:flex;align-items:center;gap:8px}
+.hero-chip .dot{width:8px;height:8px;border-radius:50%;background:#7FE3D8;box-shadow:0 0 8px #7FE3D8}
+
 /* WRAP */
 .wrap{max-width:1180px;margin:0 auto;padding:26px 16px 60px}
 .wrap-n{max-width:760px;margin:0 auto;padding:26px 16px 60px}
@@ -203,12 +218,25 @@ display:flex;justify-content:space-between;align-items:center;gap:12px}
   <a class="hd-cta" href="https://wa.me/573045848439">WhatsApp</a>
 </div></header>
 <section class="hero"><div class="hero-in">
-  <h1>Tu próximo iPhone está aquí</h1>
-  <p>Nuevos y semi nuevos en Barranquilla · Garantía por escrito · Parte de pago</p>
-  <p style="margin-top:18px">
-    <a class="btn btn-wa" href="/catalogo/">Ver catálogo (53)</a>
-    <a class="btn" href="https://wa.me/573045848439" style="margin-left:8px">Escríbenos</a>
-  </p>
+  <div class="hero-row">
+    <div>
+      <h1>Tu próximo iPhone está aquí</h1>
+      <p>Nuevos y semi nuevos en Barranquilla · Garantía por escrito · Parte de pago</p>
+      <p style="margin-top:18px">
+        <a class="btn btn-wa" href="/catalogo/">Ver catálogo (53)</a>
+        <a class="btn" href="https://wa.me/573045848439" style="margin-left:8px">Escríbenos</a>
+      </p>
+    </div>
+    <div class="hero-art">
+      <div class="hero-glow"></div>
+      <div class="hero-phone">
+        <img src="/assets/catalogo/hero-17pm-plata.webp" alt="iPhone 17 Pro Max"
+             width="502" height="650" loading="eager">
+      </div>
+      <div class="hero-chip chip-price">iPhone 17 Pro Max<b>$3.850.000</b></div>
+      <div class="hero-chip chip-ai"><span class="dot"></span> Escríbenos por WhatsApp</div>
+    </div>
+  </div>
 </div></section>
 <main class="wrap">
 
