@@ -3,7 +3,7 @@
   "id": "iphone-11-128gb",
   "modelo": "iPhone 11",
   "capacidad": "128GB",
-  "precio": 790000,
+  "precio": 750000,
   "estado": "Grado A, batería +90%"
  },
  {
@@ -80,56 +80,56 @@
   "id": "iphone-14-plus-128gb",
   "modelo": "iPhone 14 Plus",
   "capacidad": "128GB",
-  "precio": 1380000,
+  "precio": 1350000,
   "estado": "Grado A, batería +90%"
  },
  {
   "id": "iphone-14-pro-128gb",
   "modelo": "iPhone 14 Pro",
   "capacidad": "128GB",
-  "precio": 1620000,
+  "precio": 1600000,
   "estado": "Grado A, batería +90%"
  },
  {
   "id": "iphone-14-pro-256gb",
   "modelo": "iPhone 14 Pro",
   "capacidad": "256GB",
-  "precio": 1750000,
+  "precio": 1700000,
   "estado": "Grado A, batería +90%"
  },
  {
   "id": "iphone-14-pro-max-128gb",
   "modelo": "iPhone 14 Pro Max",
   "capacidad": "128GB",
-  "precio": 1890000,
+  "precio": 1900000,
   "estado": "Grado A, batería +90%"
  },
  {
   "id": "iphone-14-pro-max-256gb",
   "modelo": "iPhone 14 Pro Max",
   "capacidad": "256GB",
-  "precio": 1990000,
+  "precio": 2030000,
   "estado": "Grado A, batería +90%"
  },
  {
   "id": "iphone-15-128gb",
   "modelo": "iPhone 15",
   "capacidad": "128GB",
-  "precio": 1620000,
+  "precio": 1600000,
   "estado": "Grado A, batería +90%"
  },
  {
   "id": "iphone-15-plus-128gb",
   "modelo": "iPhone 15 Plus",
   "capacidad": "128GB",
-  "precio": 1700000,
+  "precio": 1750000,
   "estado": "Grado A, batería +90%"
  },
  {
   "id": "iphone-15-pro-128gb",
   "modelo": "iPhone 15 Pro",
   "capacidad": "128GB",
-  "precio": 1990000,
+  "precio": 1999000,
   "estado": "Grado A, batería +90%"
  },
  {
@@ -164,7 +164,7 @@
   "id": "iphone-16-plus-128gb",
   "modelo": "iPhone 16 Plus",
   "capacidad": "128GB",
-  "precio": 2200000,
+  "precio": 2190000,
   "estado": "Grado A, batería +90%"
  },
  {
@@ -185,14 +185,14 @@
   "id": "iphone-16-pro-max-256gb",
   "modelo": "iPhone 16 Pro Max",
   "capacidad": "256GB",
-  "precio": 2850000,
+  "precio": 2800000,
   "estado": "Grado A, batería +90%"
  },
  {
   "id": "iphone-16-pro-max-512gb",
   "modelo": "iPhone 16 Pro Max",
   "capacidad": "512GB",
-  "precio": 3050000,
+  "precio": 3000000,
   "estado": "Grado A, batería +90%"
  },
  {
@@ -220,7 +220,7 @@
   "id": "iphone-17-pro-max-256gb",
   "modelo": "iPhone 17 Pro Max",
   "capacidad": "256GB",
-  "precio": 3850000,
+  "precio": 3900000,
   "estado": "Grado A, batería +90%"
  },
  {

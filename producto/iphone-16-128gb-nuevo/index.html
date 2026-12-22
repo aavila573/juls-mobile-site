@@ -16,29 +16,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-<script>
-(function(){
-  // ---- Deteccion de bots: si es bot, NO se envia nada a GA4 ----
-  var ua = navigator.userAgent || '';
-  var bots = /bot|crawl|spider|slurp|headless|phantom|selenium|puppeteer|playwright|jsdom|lighthouse|pagespeed|pingdom|uptime|monitor|preview|facebookexternalhit|whatsapp|telegram|slack|discord|curl|wget|python|java|go-http|axios|node-fetch/i;
-  var esBot = bots.test(ua) || navigator.webdriver === true;
-  window.__JM_BOT__ = esBot;
-
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){ dataLayer.push(arguments); }
-  gtag('js', new Date());
-
-  if (!esBot) {
-    // Solo los humanos llegan a GA4, con una marca para poder segmentar
-    gtag('config', 'G-E6MMPZBLC6', {
-      anonymize_ip: true,
-      send_page_view: true,
-      custom_map: { dimension1: 'tipo_visitante' }
-    });
-    gtag('event', 'visita_humana', { tipo_visitante: 'humano' });
-  }
-})();
-</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-E6MMPZBLC6"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','G-E6MMPZBLC6',{anonymize_ip:true});</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "iPhone 16 128GB", "description": "iPhone 16 128GB nuevo en Juls Mobile, Barranquilla. Precio $2.700.000, garantía por escrito y envío a todo Colombia.", "sku": "iphone-16-128gb-nuevo", "brand": {"@type": "Brand", "name": "Apple"}, "offers": {"@type": "Offer", "price": "2700000", "priceCurrency": "COP", "availability": "https://schema.org/InStock", "url": "https://julsmobile.com/producto/iphone-16-128gb-nuevo/", "itemCondition": "https://schema.org/NewCondition", "seller": {"@type": "Organization", "name": "Juls Mobile"}, "shippingDetails": {"@type": "OfferShippingDetails", "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "CO"}, "shippingLabel": "Envío a todo el país — costo y tiempo se coordinan por WhatsApp"}, "hasMerchantReturnPolicy": {"@type": "MerchantReturnPolicy", "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow", "merchantReturnDays": 365, "returnMethod": "https://schema.org/ReturnInStore"}}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://julsmobile.com/"}, {"@type": "ListItem", "position": 2, "name": "Catálogo", "item": "https://julsmobile.com/catalogo/"}, {"@type": "ListItem", "position": 3, "name": "iPhone 16 128GB", "item": "https://julsmobile.com/producto/iphone-16-128gb-nuevo/"}]}</script>
 <style>
 :root{--accent:#00534E;--accent2:#006B64;--ink:#0f1416;--muted:#5c6b6a;
@@ -67,21 +47,6 @@ font-weight:700;font-size:14px;white-space:nowrap}
 .hero-in{max-width:1180px;margin:0 auto}
 .hero h1{font-size:clamp(24px,5vw,38px);font-weight:800;letter-spacing:-.02em;margin-bottom:8px}
 .hero p{font-size:clamp(14px,2.2vw,17px);opacity:.92}
-/* hero-art: telefono flotante + chips (restaurado del SPA) */
-.hero-row{display:flex;flex-direction:column;gap:18px}
-@media(min-width:900px){.hero-row{flex-direction:row;align-items:center;justify-content:space-between;gap:40px}.hero-row>div:first-child{flex:1;min-width:0}}
-.hero-art{position:relative;min-height:320px;display:flex;align-items:center;justify-content:center;flex:0 0 auto;width:100%;max-width:420px;margin:0 auto}
-.hero-glow{position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(127,227,216,.35),transparent 65%);filter:blur(30px);animation:floatGlow 7s ease-in-out infinite}
-@keyframes floatGlow{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-22px) scale(1.06)}}
-.hero-phone{position:relative;z-index:2;animation:floaty 6.5s ease-in-out infinite}
-.hero-phone img{width:min(260px,64vw);height:auto;border-radius:18px;filter:drop-shadow(0 40px 60px rgba(0,0,0,.55))}
-@keyframes floaty{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-18px) rotate(-2deg)}}
-.hero-chip{position:absolute;z-index:3;background:rgba(22,22,30,.85);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:10px 14px;font-size:13px;color:rgba(255,255,255,.85);animation:floaty 5.5s ease-in-out infinite;white-space:nowrap}
-.hero-chip b{display:block;font-size:15px;color:#fff}
-.hero-chip.chip-price{left:-4px;bottom:14%}
-.hero-chip.chip-ai{right:-4px;top:18%;display:flex;align-items:center;gap:8px}
-.hero-chip .dot{width:8px;height:8px;border-radius:50%;background:#7FE3D8;box-shadow:0 0 8px #7FE3D8}
-
 /* WRAP */
 .wrap{max-width:1180px;margin:0 auto;padding:26px 16px 60px}
 .wrap-n{max-width:760px;margin:0 auto;padding:26px 16px 60px}
@@ -110,32 +75,6 @@ justify-content:center;padding:14px;overflow:hidden}
 border-radius:999px;text-transform:uppercase;letter-spacing:.03em;align-self:flex-start}
 .bn{background:#e8f5e9;color:#2e7d32}
 .bs{background:#eef2f1;color:#00534E}
-.pc-acciones{display:flex;gap:8px;padding:0 12px 13px;margin-top:-4px}
-.pc-add{flex:1;background:var(--accent);color:#fff;border:none;padding:10px 12px;
-border-radius:10px;font-size:13.5px;font-weight:700;cursor:pointer;font-family:inherit;
-transition:background .15s}
-.pc-add:hover{background:var(--accent2)}
-.pc-add:active{transform:scale(.97)}
-.pc-ver{background:#fff;color:var(--accent);border:1.5px solid var(--line);padding:10px 14px;
-border-radius:10px;font-size:13.5px;font-weight:700;display:flex;align-items:center}
-.pc-ver:hover{border-color:var(--accent)}
-@media(max-width:760px){
-.pc-acciones{padding:0 9px 10px;gap:6px}
-.pc-add,.pc-ver{font-size:12.5px;padding:9px 8px}
-.pc-ver{padding:9px 10px}
-}
-/* BARRA DEL CARRITO */
-.jm-cartbar{position:fixed;left:50%;bottom:0;transform:translateX(-50%);
-width:min(560px,calc(100% - 24px));background:var(--accent);color:#fff;
-border-radius:16px 16px 0 0;padding:14px 18px;display:none;align-items:center;
-gap:14px;box-shadow:0 -4px 24px rgba(0,0,0,.18);z-index:80}
-.jm-cartbar.ver{display:flex}
-.jm-cartbar b{font-size:16px}
-.jm-cartbar .jm-n{background:rgba(255,255,255,.22);border-radius:999px;
-padding:3px 11px;font-size:13.5px;font-weight:800}
-.jm-cartbar a{margin-left:auto;background:#fff;color:var(--accent);padding:11px 22px;
-border-radius:999px;font-weight:800;font-size:14.5px;white-space:nowrap}
-body{padding-bottom:76px}
 @media(max-width:760px){
 .pc-body{padding:10px 10px 12px;gap:4px}
 .pc-name{font-size:13.5px}.pc-meta{font-size:11.5px}
@@ -164,11 +103,6 @@ margin:14px 0 6px;letter-spacing:-.02em}
 border-radius:999px;font-weight:700;font-size:15.5px;margin-top:8px}
 .btn:hover{background:var(--accent2)}
 .btn-wa{background:#25D366}.btn-wa:hover{background:#1eb85a}
-.btn-carrito{background:var(--accent)}
-.pdp-botones{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
-.pdp-botones .btn{margin-top:0}
-@media(max-width:480px){.pdp-botones{flex-direction:column}
-.pdp-botones .btn{text-align:center;width:100%}}
 /* BLOQUE INFO */
 .bloque-info{margin-top:44px;padding-top:30px;border-top:1px solid var(--line)}
 /* ENLACES INTERNOS */
@@ -202,109 +136,12 @@ display:flex;justify-content:space-between;align-items:center;gap:12px}
 .ft strong{color:#fff}
 .ft a{color:#3FD1C4}
 .ft p{margin-bottom:7px}
-/* CSS del home (extraido del SPA: solo las clases necesarias) */
-.container{max-width:1200px;margin:0 auto;padding:0 24px}
-.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:0 0 28px}
-.sec-head h2{font-size:clamp(24px,3vw,34px)}
-.sec-head .sub{color:var(--muted);font-size:15px;margin-top:6px}
-.sec-head a.see{color:var(--accent);font-weight:600;font-size:15px;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}
-.sec-head a.see:hover{color:var(--accent2)}
-.section{padding:64px 0}
-.hero-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding:84px 24px 96px;max-width:1200px;margin:0 auto}
-.hero-badge{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:rgba(255,255,255,.75);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);padding:7px 14px;border-radius:999px;margin-bottom:26px}
-.hero-badge i{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent);animation:pulse 2.2s ease infinite}
-.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:26px}
-.hero-note{font-size:13.5px;color:rgba(255,255,255,.5);display:flex;gap:18px;flex-wrap:wrap}
-.hero-note b{color:rgba(255,255,255,.85);font-weight:600}
-.trustbar{background:var(--surface);border-bottom:1px solid var(--line)}
-.trust-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:26px 24px}
-.trust-item{display:flex;align-items:center;gap:14px;padding:6px 10px}
-.trust-ico{width:44px;height:44px;flex:none;border-radius:13px;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center}
-.trust-ico svg{width:22px;height:22px}
-.trust-item b{display:block;font-size:14.5px;color:var(--ink)}
-.trust-item span{font-size:12.5px;color:var(--muted)}
-.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
-.cat-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:24px;display:flex;flex-direction:column;gap:14px;transition:transform .3s,box-shadow .3s;min-height:230px;position:relative;overflow:hidden}
-.cat-card:hover{transform:translateY(-4px);box-shadow:var(--sh-lg)}
-.cat-card .cat-art{height:150px;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.cat-card .cat-art svg{width:96px;transition:transform .35s}
-.cat-card:hover .cat-art svg{transform:translateY(-4px) scale(1.05)}
-.cat-card h3{font-size:18px}
-.cat-card p{color:var(--muted);font-size:14px;flex:1}
-.cat-card .cat-go{color:var(--accent);font-weight:600;font-size:14px;display:flex;align-items:center;gap:6px;min-height:44px}
-.cat-card .cat-go:hover{color:var(--accent2)}
-.quiz-wrap{max-width:860px}
-.quiz-card{background:var(--surface);border:1px solid var(--line);border-radius:26px;box-shadow:var(--sh-md);overflow:hidden;position:relative}
-.quiz-head{padding:34px 34px 8px}
-.quiz-head .kicker{font-size:12.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
-.quiz-head h2{font-size:clamp(24px,3vw,32px)}
-.quiz-head p{color:var(--muted);margin-top:8px;font-size:15px}
-.quiz-body{padding:26px 34px 38px}
-.quiz-progress{display:flex;align-items:center;gap:10px;margin-bottom:26px}
-.quiz-progress .bar{flex:1;height:6px;border-radius:99px;background:var(--line2);overflow:hidden}
-.quiz-progress .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),#3FD1C4);transition:width .45s cubic-bezier(.2,.7,.3,1)}
-.quiz-progress span{font-size:13px;color:var(--muted);font-weight:600;white-space:nowrap}
-.quiz-q{font-size:22px;margin-bottom:20px}
-.quiz-opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.quiz-opts button{display:flex;align-items:center;gap:12px;text-align:left;min-height:56px;padding:12px 18px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);font-size:15px;font-weight:600;color:var(--text);transition:border .2s,transform .15s,box-shadow .2s}
-.quiz-opts button:hover{border-color:var(--accent);box-shadow:0 6px 18px rgba(0,83,78,.14);transform:translateY(-2px)}
-.quiz-opts button .opt-ico{width:34px;height:34px;flex:none;border-radius:10px;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:16px}
-.quiz-result{animation:fadeUp .5s both}
-.quiz-result .res-badge{display:inline-flex;align-items:center;gap:8px;background:var(--accent-soft);color:var(--accent2);font-weight:700;font-size:13px;padding:7px 14px;border-radius:999px;margin-bottom:18px}
-.quiz-result h3{font-size:26px;margin-bottom:18px}
-.res-card{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;background:var(--surface2);border:1px solid var(--line);border-radius:20px;padding:22px;margin-bottom:18px}
-.res-card .res-art{width:130px;height:130px;border-radius:16px;background:radial-gradient(120% 120% at 50% 0%,#fff 30%,var(--line2));display:flex;align-items:center;justify-content:center;overflow:hidden}
-.res-card .res-art svg{width:76px}
-.res-card b{font-size:18px;display:block}
-.res-card .res-price{font-size:20px;font-weight:800;color:var(--ink);margin:4px 0 2px}
-.res-card .res-reasons{margin-top:8px;display:flex;flex-direction:column;gap:5px}
-.res-card .res-reasons span{font-size:13.5px;color:var(--muted)}
-.res-card .res-reasons span::before{content:'✓';color:var(--green);font-weight:800;margin-right:8px}
-.quiz-result .res-cta{display:flex;gap:12px;flex-wrap:wrap}
-.cta-band{background:var(--ink);position:relative;overflow:hidden;margin-top:20px}
-.cta-band::before{content:'';position:absolute;inset:0;background:radial-gradient(600px 300px at 80% 20%,rgba(0,83,78,.28),transparent 60%)}
-.cta-inner{position:relative;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:54px 24px;max-width:1200px;margin:0 auto}
-.cta-inner h2{color:#fff;font-size:clamp(24px,3vw,34px)}
-.cta-inner p{color:rgba(255,255,255,.6);margin-top:8px;max-width:560px}
-.cta-actions{display:flex;gap:12px;flex-wrap:wrap}
-.cat-card.nav-disabled{opacity:.38;pointer-events:none;filter:grayscale(.6)}
-.res-art img.art-img{width:148px;aspect-ratio:1/2;object-fit:contain;object-position:center}
-.cat-art img.art-img{width:100%;height:100%;object-fit:cover;object-position:center;border-radius:12px}
-.stagger > *{animation:fadeUp .5s cubic-bezier(.2,.7,.3,1) both}
-.stagger > *:nth-child(1){animation-delay:.03s}
-.stagger > *:nth-child(2){animation-delay:.08s}
-.stagger > *:nth-child(3){animation-delay:.13s}
-.stagger > *:nth-child(4){animation-delay:.18s}
-.stagger > *:nth-child(5){animation-delay:.23s}
-.stagger > *:nth-child(6){animation-delay:.28s}
-.stagger > *:nth-child(7){animation-delay:.33s}
-.stagger > *:nth-child(8){animation-delay:.38s}
-.grid-4{grid-template-columns:repeat(3,1fr)}
-.hero-grid{grid-template-columns:1fr;padding:64px 24px 72px;gap:24px}
-.hero-copy{text-align:center}
-.hero-cta,.hero-note{justify-content:center}
-.trust-grid{grid-template-columns:repeat(2,1fr)}
-.grid-4{grid-template-columns:repeat(2,1fr)}
-.container{padding:0 16px}
-.section{padding:44px 0}
-.grid-4,.grid-3,.grid-2{grid-template-columns:1fr 1fr;gap:12px}
-.trust-grid{grid-template-columns:1fr;padding:18px 16px;gap:4px}
-.quiz-head,.quiz-body{padding-left:20px;padding-right:20px}
-.quiz-opts{grid-template-columns:1fr}
-.cta-inner{padding:40px 20px}
-.sec-head{flex-direction:column;align-items:flex-start;gap:10px}
-.grid-4,.grid-3{grid-template-columns:1fr}
-.grad{background:linear-gradient(100deg,#3FD1C4,#00534E 45%,#7FD9CE);-webkit-background-clip:text;background-clip:text;color:transparent}
-
-@media (max-width:400px){.grid-4{grid-template-columns:1fr}}
-
-@keyframes fadeUp{from{transform:translateY(16px);opacity:0}to{transform:translateY(0);opacity:1}}
-
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}</style>
+</style>
 </head>
 <body>
 <header class="hd"><div class="hd-in">
-  <a class="hd-logo" href="/"><img src="/assets/marca/logo-juls-192.png" alt="Juls Mobile"></a>
+  <a class="hd-logo" href="/"><img src="/assets/marca/logo-juls-192.png" alt="Juls Mobile">
+  <span>Juls<b>Mobile</b></span></a>
   <nav class="hd-nav">
     <a href="/">Inicio</a>
     <a href="/catalogo/">Catálogo</a>
@@ -329,12 +166,7 @@ display:flex;justify-content:space-between;align-items:center;gap:12px}
       <span class="pc-badge bn">Nuevo</span>
       <p class="pdp-price">$2.700.000</p>
       <p class="pdp-stock">Disponible en Barranquilla · Envío a todo Colombia</p>
-      <div class="pdp-botones">
-        <button class="btn btn-carrito" data-add="iphone-16-128gb-nuevo" data-name="iPhone 16 128GB"
-          data-price="2700000" data-color=""
-          data-storage="128GB">Agregar al carrito</button>
-        <a class="btn btn-wa" href="https://wa.me/573045848439?text=Hola%2C%20me%20interesa%20el%20iPhone%2016%20128GB">Preguntar</a>
-      </div>
+      <a class="btn btn-wa" href="https://wa.me/573045848439?text=Hola%2C%20me%20interesa%20el%20iPhone%2016%20128GB">Preguntar por WhatsApp</a>
       <h2>Qué incluye</h2>
       <ul>
         <li>Equipo nuevo revisado</li>
@@ -388,11 +220,11 @@ display:flex;justify-content:space-between;align-items:center;gap:12px}
 <div class="rel">
 <h3>Otros modelos de la línea iPhone 16</h3><div class="rel-grid">
 <a class="rel-item" href="/producto/iphone-16-128gb/"><span class="rel-nombre">iPhone 16 128GB</span><span class="rel-meta">semi nuevo · $2.050.000</span></a>
-<a class="rel-item" href="/producto/iphone-16-plus-128gb/"><span class="rel-nombre">iPhone 16 Plus 128GB</span><span class="rel-meta">semi nuevo · $2.200.000</span></a>
+<a class="rel-item" href="/producto/iphone-16-plus-128gb/"><span class="rel-nombre">iPhone 16 Plus 128GB</span><span class="rel-meta">semi nuevo · $2.190.000</span></a>
 <a class="rel-item" href="/producto/iphone-16-pro-128gb/"><span class="rel-nombre">iPhone 16 Pro 128GB</span><span class="rel-meta">semi nuevo · $2.450.000</span></a>
 <a class="rel-item" href="/producto/iphone-16-pro-256gb/"><span class="rel-nombre">iPhone 16 Pro 256GB</span><span class="rel-meta">semi nuevo · $2.650.000</span></a>
-<a class="rel-item" href="/producto/iphone-16-pro-max-256gb/"><span class="rel-nombre">iPhone 16 Pro Max 256GB</span><span class="rel-meta">semi nuevo · $2.850.000</span></a>
-<a class="rel-item" href="/producto/iphone-16-pro-max-512gb/"><span class="rel-nombre">iPhone 16 Pro Max 512GB</span><span class="rel-meta">semi nuevo · $3.050.000</span></a>
+<a class="rel-item" href="/producto/iphone-16-pro-max-256gb/"><span class="rel-nombre">iPhone 16 Pro Max 256GB</span><span class="rel-meta">semi nuevo · $2.800.000</span></a>
+<a class="rel-item" href="/producto/iphone-16-pro-max-512gb/"><span class="rel-nombre">iPhone 16 Pro Max 512GB</span><span class="rel-meta">semi nuevo · $3.000.000</span></a>
 </div>
 <h3>En rango de precio similar</h3><div class="rel-grid">
 <a class="rel-item" href="/producto/iphone-17-air-256gb/"><span class="rel-nombre">iPhone 17 Air 256GB</span><span class="rel-meta">semi nuevo · $2.690.000</span></a>
@@ -406,43 +238,9 @@ display:flex;justify-content:space-between;align-items:center;gap:12px}
 <a class="rel-item" href="/catalogo/"><span class="rel-nombre">Ver todo el catálogo</span><span class="rel-meta">Equipos disponibles</span></a>
 </div></div>
 </main>
-<div class="jm-cartbar" id="jmCartBar">
-  <b id="jmCartTotal">$0</b>
-  <span class="jm-n" id="jmCartN">0</span>
-  <a href="/?cart=1">Ver carrito</a>
-</div>
-<script>
-(function(){
-  var CLAVE='jm_cart_v1';
-  function leer(){ try{return JSON.parse(localStorage.getItem(CLAVE)||'[]')}catch(e){return []} }
-  function pintar(){
-    var c=leer();
-    var n=c.reduce(function(a,l){return a+(l.qty||1)},0);
-    var t=c.reduce(function(a,l){return a+(l.qty||1)*(l.price||0)},0);
-    var bar=document.getElementById('jmCartBar');
-    if(!bar) return;
-    if(n>0){
-      bar.classList.add('ver');
-      document.getElementById('jmCartTotal').textContent='$'+t.toLocaleString('es-CO');
-      document.getElementById('jmCartN').textContent=n;
-    } else { bar.classList.remove('ver'); }
-  }
-  document.addEventListener('DOMContentLoaded',pintar);
-  if(document.readyState!=='loading') pintar();
-  document.addEventListener('click',function(){ setTimeout(pintar,60); });
-  window.addEventListener('storage',pintar);
-  setInterval(pintar,1500);
-})();
-</script>
 <footer class="ft"><div class="ft-in">
   <p><strong>Juls Mobile</strong> · Calle 93 #49C-274, El Poblado, Barranquilla</p>
   <p>WhatsApp: <a href="https://wa.me/573045848439">304 584 8439</a> · Instagram: <a href="https://instagram.com/julsmobile_">@julsmobile_</a></p>
   <p>Envíos a todo Colombia · Garantía por escrito</p>
-  <p style="margin-top:14px;font-size:13px">
-    <a href="/privacidad/">Política de privacidad</a> ·
-    <a href="/eliminacion-de-datos/">Eliminación de datos</a> ·
-    <a href="/faq/">Preguntas frecuentes</a>
-  </p>
 </div></footer>
-<script src="/app_comun.js"></script>
 </body></html>
