@@ -89,7 +89,7 @@ def es_nuevo(p):
 # ------------------------------------------------------------------
 # IDS — UNA SOLA FUENTE DE VERDAD
 # ------------------------------------------------------------------
-PREFIJOS_NO_IPHONE = ("macbook", "ipad", "watch", "airpods", "cubo")
+PREFIJOS_NO_IPHONE = ("macbook", "ipad", "watch", "airpods", "cubo", "samsung")
 
 
 def id_producto(p):
