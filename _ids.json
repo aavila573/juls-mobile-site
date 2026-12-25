@@ -24,98 +24,98 @@
   "id": "iphone-13-128gb",
   "modelo": "iPhone 13",
   "capacidad": "128GB",
-  "precio": 1090000,
+  "precio": 1150000,
   "estado": "Grado A, batería +90%"
  },
  {
   "id": "iphone-13-256gb",
   "modelo": "iPhone 13",
   "capacidad": "256GB",
-  "precio": 1190000,
+  "precio": 1250000,
   "estado": "Grado A, batería +90%"
  },
  {
   "id": "iphone-13-pro-128gb",
   "modelo": "iPhone 13 Pro",
   "capacidad": "128GB",
-  "precio": 1450000,
+  "precio": 1490000,
   "estado": "Grado A, batería +90%"
  },
  {
   "id": "iphone-13-pro-256gb",
   "modelo": "iPhone 13 Pro",
   "capacidad": "256GB",
-  "precio": 1550000,
+  "precio": 1590000,
   "estado": "Grado A, batería +90%"
  },
  {
   "id": "iphone-13-pro-max-128gb",
   "modelo": "iPhone 13 Pro Max",
   "capacidad": "128GB",
-  "precio": 1670000,
+  "precio": 1690000,
   "estado": "Grado A, batería +90%"
  },
  {
   "id": "iphone-13-pro-max-256gb",
   "modelo": "iPhone 13 Pro Max",
   "capacidad": "256GB",
-  "precio": 1770000,
+  "precio": 1790000,
   "estado": "Grado A, batería +90%"
  },
  {
   "id": "iphone-14-128gb",
   "modelo": "iPhone 14",
   "capacidad": "128GB",
-  "precio": 1250000,
+  "precio": 1290000,
   "estado": "Grado A, batería +90%"
  },
  {
   "id": "iphone-14-256gb",
   "modelo": "iPhone 14",
   "capacidad": "256GB",
-  "precio": 1350000,
+  "precio": 1390000,
   "estado": "Grado A, batería +90%"
  },
  {
   "id": "iphone-14-plus-128gb",
   "modelo": "iPhone 14 Plus",
   "capacidad": "128GB",
-  "precio": 1350000,
+  "precio": 1450000,
   "estado": "Grado A, batería +90%"
  },
  {
   "id": "iphone-14-pro-128gb",
   "modelo": "iPhone 14 Pro",
   "capacidad": "128GB",
-  "precio": 1600000,
+  "precio": 1650000,
   "estado": "Grado A, batería +90%"
  },
  {
   "id": "iphone-14-pro-256gb",
   "modelo": "iPhone 14 Pro",
   "capacidad": "256GB",
-  "precio": 1700000,
+  "precio": 1750000,
   "estado": "Grado A, batería +90%"
  },
  {
   "id": "iphone-14-pro-max-128gb",
   "modelo": "iPhone 14 Pro Max",
   "capacidad": "128GB",
-  "precio": 1900000,
+  "precio": 1950000,
   "estado": "Grado A, batería +90%"
  },
  {
   "id": "iphone-14-pro-max-256gb",
   "modelo": "iPhone 14 Pro Max",
   "capacidad": "256GB",
-  "precio": 2030000,
+  "precio": 2100000,
   "estado": "Grado A, batería +90%"
  },
  {
   "id": "iphone-15-128gb",
   "modelo": "iPhone 15",
   "capacidad": "128GB",
-  "precio": 1600000,
+  "precio": 1650000,
   "estado": "Grado A, batería +90%"
  },
  {
@@ -143,21 +143,21 @@
   "id": "iphone-15-pro-max-256gb",
   "modelo": "iPhone 15 Pro Max",
   "capacidad": "256GB",
-  "precio": 2350000,
+  "precio": 2390000,
   "estado": "Grado A, batería +90%"
  },
  {
   "id": "iphone-15-pro-max-512gb",
   "modelo": "iPhone 15 Pro Max",
   "capacidad": "512GB",
-  "precio": 2490000,
+  "precio": 2550000,
   "estado": "Grado A, batería +90%"
  },
  {
   "id": "iphone-16-128gb",
   "modelo": "iPhone 16",
   "capacidad": "128GB",
-  "precio": 2050000,
+  "precio": 2100000,
   "estado": "Grado A, batería +90%"
  },
  {
@@ -185,7 +185,7 @@
   "id": "iphone-16-pro-max-256gb",
   "modelo": "iPhone 16 Pro Max",
   "capacidad": "256GB",
-  "precio": 2800000,
+  "precio": 2850000,
   "estado": "Grado A, batería +90%"
  },
  {
@@ -199,7 +199,7 @@
   "id": "iphone-17-256gb",
   "modelo": "iPhone 17",
   "capacidad": "256GB",
-  "precio": 2650000,
+  "precio": 2800000,
   "estado": "Grado A, batería +90%"
  },
  {
@@ -213,7 +213,7 @@
   "id": "iphone-17-pro-256gb",
   "modelo": "iPhone 17 Pro",
   "capacidad": "256GB",
-  "precio": 3590000,
+  "precio": 3650000,
   "estado": "Grado A, batería +90%"
  },
  {
@@ -234,7 +234,7 @@
   "id": "iphone-duo-256gb-nuevo",
   "modelo": "iPhone Duo",
   "capacidad": "256GB",
-  "precio": 8350000,
+  "precio": 8450000,
   "estado": "Nuevo, 1 año de garantía"
  },
  {
@@ -248,35 +248,35 @@
   "id": "iphone-18-pro-max-1tb-nuevo",
   "modelo": "iPhone 18 Pro Max",
   "capacidad": "1TB",
-  "precio": 7200000,
+  "precio": 7250000,
   "estado": "Nuevo, 1 año de garantía"
  },
  {
   "id": "iphone-18-pro-max-512gb-nuevo",
   "modelo": "iPhone 18 Pro Max",
   "capacidad": "512GB",
-  "precio": 5800000,
+  "precio": 5850000,
   "estado": "Nuevo, 1 año de garantía"
  },
  {
   "id": "iphone-18-pro-max-256gb-nuevo",
   "modelo": "iPhone 18 Pro Max",
   "capacidad": "256GB",
-  "precio": 4950000,
+  "precio": 5050000,
   "estado": "Nuevo, 1 año de garantía"
  },
  {
   "id": "iphone-18-pro-512gb-nuevo",
   "modelo": "iPhone 18 Pro",
   "capacidad": "512GB",
-  "precio": 5050000,
+  "precio": 5350000,
   "estado": "Nuevo, 1 año de garantía"
  },
  {
   "id": "iphone-18-pro-256gb-nuevo",
   "modelo": "iPhone 18 Pro",
   "capacidad": "256GB",
-  "precio": 4600000,
+  "precio": 4700000,
   "estado": "Nuevo, 1 año de garantía"
  },
  {
@@ -297,28 +297,28 @@
   "id": "iphone-17-256gb-nuevo",
   "modelo": "iPhone 17",
   "capacidad": "256GB",
-  "precio": 3400000,
+  "precio": 3450000,
   "estado": "Nuevo, 1 año de garantía"
  },
  {
   "id": "iphone-16-128gb-nuevo",
   "modelo": "iPhone 16",
   "capacidad": "128GB",
-  "precio": 2700000,
+  "precio": 2790000,
   "estado": "Nuevo, 1 año de garantía"
  },
  {
   "id": "ipad-11-a16-128gb-nuevo",
   "modelo": "iPad 11\" A16",
   "capacidad": "128GB",
-  "precio": 1850000,
+  "precio": 1950000,
   "estado": "Nuevo, 1 año de garantía"
  },
  {
   "id": "macbook-neo-256gb-nuevo",
   "modelo": "MacBook Neo",
   "capacidad": "256GB",
-  "precio": 2800000,
+  "precio": 2850000,
   "estado": "Nuevo, 1 año de garantía"
  },
  {
