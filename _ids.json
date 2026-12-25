@@ -1,5 +1,54 @@
 [
  {
+  "id": "iphone-11-64gb",
+  "modelo": "iPhone 11",
+  "capacidad": "64GB",
+  "precio": 650000,
+  "estado": "Grado A, batería +90%"
+ },
+ {
+  "id": "iphone-12-256gb",
+  "modelo": "iPhone 12",
+  "capacidad": "256GB",
+  "precio": 990000,
+  "estado": "Grado A, batería +90%"
+ },
+ {
+  "id": "ipad-11-a16-256gb-nuevo",
+  "modelo": "iPad 11\" A16",
+  "capacidad": "256GB",
+  "precio": 2250000,
+  "estado": "Nuevo, 1 año de garantía"
+ },
+ {
+  "id": "macbook-neo-512gb-nuevo",
+  "modelo": "MacBook Neo",
+  "capacidad": "512GB",
+  "precio": 3350000,
+  "estado": "Nuevo, 1 año de garantía"
+ },
+ {
+  "id": "iphone-samsung-s25-ultra-512gb-nuevo",
+  "modelo": "Samsung S25 Ultra",
+  "capacidad": "512GB",
+  "precio": 3450000,
+  "estado": "Nuevo, 1 año de garantía"
+ },
+ {
+  "id": "iphone-samsung-s26-ultra-256gb-nuevo",
+  "modelo": "Samsung S26 Ultra",
+  "capacidad": "256GB",
+  "precio": 3690000,
+  "estado": "Nuevo, 1 año de garantía"
+ },
+ {
+  "id": "iphone-samsung-s26-ultra-512gb-nuevo",
+  "modelo": "Samsung S26 Ultra",
+  "capacidad": "512GB",
+  "precio": 4150000,
+  "estado": "Nuevo, 1 año de garantía"
+ },
+ {
   "id": "iphone-11-128gb",
   "modelo": "iPhone 11",
   "capacidad": "128GB",
